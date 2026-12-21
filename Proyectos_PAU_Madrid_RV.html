@@ -1,0 +1,683 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Proyectos PAU Madrid · Aire de barrio</title>
+<style>
+*{box-sizing:border-box}[hidden]{display:none!important}
+:root{--ink:#113348;--paper:#eff4f4;--dim:#4d6574;--line:#cbdcde;--teal:#086858;--blue:#245ba2;--rust:#8a4613;--pale:#e0f3ee}
+body{margin:0;color:var(--ink);background:var(--paper);font:16px/1.49 system-ui,Arial,sans-serif;font-variant-numeric:tabular-nums}
+button,select,textarea{font:inherit;color:inherit}button,select{cursor:pointer;line-height:1.28;padding:10px 13px;border:1px solid #b9cdd1;background:white;border-radius:9px;font-size:.925rem;font-weight:650;max-width:100%}button:disabled{opacity:.5;cursor:default}
+button:hover:not(:disabled),button.on{border-color:var(--teal);background:var(--pale)}button.primary{color:white;background:#096f63;border-color:#096f63}button.primary:hover:not(:disabled){background:#04564e}
+input:focus-visible,textarea:focus-visible,button:focus-visible,select:focus-visible,summary:focus-visible,a:focus-visible,canvas:focus-visible{outline:3px solid #e8ab36;outline-offset:3px}a{color:var(--teal);text-underline-offset:3px}h1,h2,h3,h4,p{margin:0}h1,h2,h3,h4{line-height:1.23;letter-spacing:-.03em}h1{font-size:clamp(23px,2.4vw,31px)}h2{font-size:clamp(23px,1.96vw,28px)}h3{font-size:1.13rem}h4{font-size:1rem}
+h2+p,h3+p,h4+p,p+p{margin-top:9px}small,.small{font-size:.875rem;line-height:1.42;color:var(--dim)}
+.row,.split,.brand,.splitNow{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.split,.splitNow{justify-content:space-between}.splitNow{flex-wrap:nowrap}
+.wrap,main{max-width:1390px;padding:17px 26px;margin:auto}
+header{background:#102e41;color:white}.brand{gap:15px;flex-wrap:nowrap}
+.tag{color:var(--teal);font-size:.735rem;font-weight:780;line-height:1.4;text-transform:uppercase;letter-spacing:1.34px;margin-bottom:5px}
+header .tag{color:#9fe2d7}header button{color:#eafaff;background:#20485d;border-color:#476375}header button:hover:not(:disabled){background:#315770;border-color:#9bd6c3}
+#vr{background:#a9efd8;color:#113348}
+nav{margin:0 0 15px}#caseSelect{font-weight:725;min-width:273px;max-width:400px}
+#msg{padding:10px 14px;background:#ffeccc;color:#824214;border-radius:9px;margin-bottom:12px}
+.partnav{display:flex;gap:5px;flex-wrap:wrap}.partnav button{text-align:left;flex:1;background:#eef3f6;color:#415c6b;border-color:transparent}.partnav button.on{background:#183f54;color:#fff}.partnav button.on:hover{background:#194e5e}.partnav button:hover{color:#164d45}.partnav button.on:hover{color:#fff}
+section,article,.card{background:white;border:1px solid var(--line);border-radius:16px;min-width:0;overflow:hidden}
+.grid{display:grid;grid-template-columns:1.02fr 1fr;gap:17px;align-items:start}
+.pad{padding:19px 22px}.mini{font-size:.84rem;padding:7px 10px}
+#visual{position:relative;background:#d8ebeb}#scene{width:100%;height:auto;display:block;cursor:grab;touch-action:pan-y}#scene:active{cursor:grabbing}
+#sceneTool{position:absolute;top:10px;right:12px;display:flex;gap:7px}#sceneTool button{font-size:.84rem;padding:7px 10px}#experiment{color:#fff;background:#096f63}#experiment:hover{background:#084c42}
+body.inLab #scene{cursor:pointer}
+body.inLab #sceneTool{right:7px;top:6px}
+@media(max-width:540px){#sceneTool{right:5px;top:4px;gap:4px}#sceneTool button{padding:4px 6px;font-size:.72rem}}
+#spots{display:flex;gap:6px;padding:10px 13px 10px;background:#173c50}
+#spots button{flex:1 1 32%;border-radius:8px;background:#275369;color:white;border:1px solid #4a6d7f;padding:9px 5px;font-weight:600;font-size:.88rem}
+#spots button.on,#spots button:hover{background:#adead7;color:var(--ink)}
+#spotNote{padding:10px 19px;font-size:.94rem;color:#164f47;background:#dff5ee}
+#leftHead{padding:16px 21px 13px}#brief{font-size:1.035rem}
+mark{color:#603712;background:#fff0bf;padding:0 2px}
+#leftMore{padding:13px 21px;border-top:1px solid #e0ebed;font-size:.87rem}
+#ask{font-size:clamp(20px,1.7vw,23px);line-height:1.3}
+#value{font-size:.82rem;color:#16544d;background:#d9f4e9;font-weight:750;border-radius:7px;padding:6px 10px}
+textarea{width:100%;padding:14px;resize:vertical;min-height:140px;border:1px solid #abc4c9;border-radius:11px;background:#fbfdfd;line-height:1.5;font-size:1rem}
+textarea::placeholder{color:#6e8490}.sp{margin-top:14px}.sp2{margin-top:22px}
+#writing{margin:17px 0 8px}#writing label{font-weight:710}
+.panel,.box{background:#e8f4f2;border-radius:11px;padding:13px 16px;margin-top:12px;line-height:1.46}
+.weak{background:#fef0e7;color:#764021}.box.info{background:#ebf1fb;color:#223f63}
+.reviewGrid{display:grid;grid-template-columns:1.13fr 1fr;gap:25px}
+.answer{background:#f1f5f7;border-radius:12px;padding:15px 17px;margin-top:13px;line-height:1.62;font-size:1.045rem}
+.c0,.c1,.c2{padding:1px 3px;border-radius:4px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.c0{background:#deebff;color:#154e8a}.c1{background:#d6f1e7;color:#075e50}.c2{background:#ffeacb;color:#7a3d08}.answer.plain span{padding:0;background:transparent;color:inherit}
+.legend{display:flex;gap:6px;flex-wrap:wrap;font-size:.83rem;font-weight:700}
+.legend span{padding:3px 8px}
+summary{font-weight:690;cursor:pointer}details p,details li{margin-top:7px}
+hr{margin:16px 0;border:none;border-top:1px solid var(--line)}
+#contrast{margin-top:17px}
+#contrast h3{margin-top:15px}#contrast h3:first-child{margin-top:0}
+:is(#criteria,.criteria) .criterion{display:grid;grid-template-columns:1fr minmax(104px,128px);gap:10px;padding:10px 0;align-items:center;border-bottom:1px solid var(--line);font-size:.951rem}
+.criterion select{font-size:.88rem;padding:9px 5px}
+.criterion strong{font-size:.8rem;display:block;color:var(--teal);text-transform:uppercase;letter-spacing:.8px;margin-bottom:3px}
+#score{font-weight:750;color:#075d52}
+footer{padding:17px 0}
+#exam,#corr{max-width:915px;margin:auto}
+.sheet{padding:27px 32px}.sheet h2{margin-bottom:13px}.sheet textarea{min-height:140px}
+.statement{font-family:Georgia,"Times New Roman",serif;font-size:1.16rem;line-height:1.42}
+#exam .statement{user-select:text}
+#modal{position:fixed;inset:0;background:#e8f1f0;z-index:4;overflow:auto}
+#modal .inside{max-width:1000px;margin:0 auto 50px;padding:0 14px 14px}
+#closebar{padding:13px 1px;position:sticky;top:0;background:#e8f1f0;z-index:8}
+#content section{margin-bottom:14px;padding:24px 29px}#content h3{margin-top:17px;margin-bottom:9px}#content h4{margin-top:14px;color:var(--teal)}#content li{margin:7px 0}#content ul,#content ol{padding-left:22px}
+.response{white-space:pre-wrap;overflow-wrap:anywhere;border-left:3px solid #85b3bf;padding:10px 14px;background:#f2f7f8;margin:9px 0 11px}
+table{width:100%;border-collapse:collapse;font-size:.945rem;margin:14px 0}td,th{text-align:left;padding:9px;border-bottom:1px solid var(--line);vertical-align:top}th{background:#174357;color:white;font-weight:650}tr:nth-child(even){background:#eff6f5}
+.nobreak{break-inside:avoid}
+.linkset button{flex:1 1 38%;text-align:left}
+body.wide .wrap,body.wide main{max-width:1470px;padding-top:9px;padding-bottom:9px}body.wide header .tag,body.wide .brand svg{display:none}body.wide h1{font-size:24px}body.wide nav{margin-bottom:9px}
+@media(min-width:1200px){body.wide .grid{grid-template-columns:.94fr 1fr}}
+@media(max-width:1000px){.grid{grid-template-columns:1fr 1fr;gap:11px}.pad{padding:15px}.wrap,main{padding:14px}.brand svg{display:none}#caseSelect{max-width:320px}header button{padding:8px}}
+@media(max-width:840px){.grid,.reviewGrid{grid-template-columns:1fr}.grid{max-width:670px;margin:auto}.reviewGrid{gap:16px}#scene{max-width:600px;margin:auto}.sp2{margin-top:15px}.sheet,#content section{padding:18px}nav.split{justify-content:flex-start}.wrap{justify-content:center}#center{font-size:.78rem}}
+@media(max-width:540px){main,.wrap{padding:10px}.brand{width:100%;gap:9px}.brand svg{display:block;width:40px}header button,button,select{font-size:.83rem;padding:9px}.row{gap:5px}.tag{letter-spacing:1px}#caseSelect{width:100%;min-width:0;max-width:100%;flex:1}nav .row{width:100%}#spots button{font-size:.792rem}#spots{padding:9px 7px}#brief{font-size:.97rem}#leftHead{padding:13px 16px}#center{padding:4px 6px}#content section{padding:14px}td,th{padding:7px 4px;font-size:.83rem}#content td a{word-break:normal}#content .panel{font-size:.92rem}.statement{font-size:1.05rem}.partnav button{padding:10px 6px}.wrap .row{justify-content:space-between}.wrap .row button{flex:auto}}
+@page{size:A4;margin:16mm}
+@media print{body{overflow:visible!important;background:white!important;font:11pt/1.4 Arial,sans-serif}body>main,body>header,#closebar,.noprint{display:none!important}#modal{position:static;background:white;overflow:visible}#modal .inside{padding:0!important;margin:0!important}#content section{border:0;border-radius:0;overflow:visible;padding:0!important;break-before:page}#content section:first-child{break-before:auto}h2{font-size:17pt}h3{font-size:13pt}h3,h4{break-after:avoid}.response,.answer{background:white;padding:8px;font-size:11pt}.response{break-inside:auto}th{background:#e1eeee;color:#122f40}.box,.panel{break-inside:avoid}td,th{font-size:10pt;padding:7px}.linefill{height:8mm;border-bottom:1px solid #aac2c7}p{orphans:2;widows:2}.statement{font-size:12pt}.small{font-size:9.5pt}}
+</style></head>
+<body>
+<header><div class="wrap split">
+<div class="brand"><svg viewBox="0 0 50 50" width="50" height="50" aria-hidden="true"><rect width="50" height="50" fill="#204b5d" rx="14"/><g stroke-width="3.1" stroke="#adf0db" fill="none" stroke-linecap="round"><path d="M10 18h16c11 0 7-14-1-9M9 26h29c9 0 8-12 1-10M14 34h12c9 0 7 11 1 9"/></g><circle cx="39" cy="36" r="4" fill="#f3bf67"/></svg>
+<div><div class="tag">Tecnología e Ingeniería II · Madrid</div><h1>Proyectos PAU</h1></div></div>
+<div class="row"><button id="guide">Guía docente</button><button id="paper">Mis respuestas</button><button id="project">Proyectar</button><button id="vr">Entrar en RV</button></div></div></header>
+<main>
+<div id="msg" role="status" hidden></div>
+<nav class="split" id="nav" aria-label="Casos de práctica">
+<div class="row"><button id="prev" aria-label="Caso anterior">←</button><select id="caseSelect" aria-label="Selecciona un caso"></select><button id="next" aria-label="Caso siguiente">→</button></div>
+<div class="row"><button class="on" id="practice">Práctica</button><button id="timed">Simulacro sin pistas</button><button id="variant">Cambiar el plazo del dato</button></div>
+</nav>
+<div id="practiceBody">
+<div class="grid">
+<div>
+<section>
+<div id="leftHead"><div class="tag" id="source"></div><h2 id="caseName"></h2></div>
+<div id="visual"><canvas id="scene" width="1080" height="634" tabindex="0" aria-label="Maqueta tridimensional"></canvas><div id="sceneTool"><button id="experiment">Ver ensayo</button><button id="center">Centrar 3D</button></div></div>
+<div id="spots" class="row"></div><div id="spotNote" hidden></div>
+<div class="pad"><div class="tag">Enunciado</div><p id="brief"></p></div>
+<div class="split" id="leftMore"><span class="small">Gira la maqueta y pulsa A, B o C para examinar las pistas.</span><button id="reference" class="mini">Origen del caso</button></div>
+</section>
+</div>
+<article class="pad">
+<div class="split"><div class="tag" id="partLabel"></div><span id="value"></span></div>
+<div class="partnav sp" id="tabs"></div>
+<h2 class="sp2" id="ask"></h2>
+<div id="writing" class="split"><label for="draft">Tu respuesta</label><span class="small" id="word"></span></div>
+<textarea id="draft" rows="6" placeholder="Redacta como lo harías en el examen."></textarea>
+<div class="split"><button id="hint" class="mini">Pista</button><button id="compare" class="primary">Contrastar mi respuesta</button></div>
+<div class="box info" id="hintBox" hidden></div><div class="panel" id="variantBox" hidden></div>
+<hr><div class="split"><button id="prior" class="mini">Anterior</button><button id="nextPart">Siguiente apartado →</button></div>
+<p class="small sp" id="tip"></p>
+</article>
+</div>
+<section class="pad" id="contrast" hidden tabindex="-1">
+<div class="split"><div><div class="tag" id="contrastLabel"></div><h2>¿Qué aporta el enunciado a tu respuesta?</h2></div><button id="return">Volver a escribir</button></div>
+<div class="reviewGrid sp"><div id="explain"></div><div><h3>Revisa tu propio texto</h3><div id="copy" class="response"></div><div id="criteria"></div><p class="sp" id="score" aria-live="polite"></p><p id="scaleNote" class="small"></p></div></div>
+<div class="row sp"><button id="rewrite">Mejorar mi texto</button><button id="forward" class="primary">Continuar</button></div></section>
+</div>
+<div id="exam" hidden></div>
+<footer class="split"><span class="small" id="persistence"></span><button id="reset" class="mini">Borrar este intento</button></footer>
+</main>
+<div id="modal" hidden role="dialog" aria-modal="true" aria-label="Material de estudio"><div class="inside"><div id="closebar" class="split"><button class="primary" id="close">Volver</button><div class="row" id="exbtn"></div></div><div id="content"></div></div></div>
+<script>
+'use strict';
+(()=>{
+const cases=[{"id":"01","title":"La red del instituto","scene":"campus","ref":"M27","theme":"Presupuesto y metodología","story":"El ayuntamiento instalará tres nodos para medir partículas finas en la entrada de un instituto, en su patio y en un parque. Solo el parque carece de wifi. Hay cobertura móvil en las tres zonas. Se admite recoger los datos al final del día. El profesorado probará cada semana las gráficas y pedirá cambios antes de la entrega.","hot":[["Entrada","Aquí hay wifi. La lectura debe poder compararse con la del parque a la misma hora."],["Patio","El profesorado probará las gráficas semanalmente. ¿Qué cambio podría pedir tras la primera prueba?"],["Parque","Carece de wifi. El ayuntamiento acepta consultar los registros al final de la jornada."]],"parts":[{"pts":1.0,"name":"Dos partidas","ask":"Analice dos partidas que incluiría en el presupuesto de la red y justifique brevemente su necesidad.","hot":2,"hint":"Una partida agrupa un coste identificable. Explica qué se compra o qué trabajo se paga y por qué hace falta aquí. No se piden importes.","poor":"Pondría materiales y mano de obra, porque en cualquier proyecto hay que comprar y montar cosas.","answer":[["Presupuestaría el suministro de equipos.","Incluiría tres sensores de partículas y un registrador con reloj en el parque","para conservar allí las lecturas con su hora hasta la recogida diaria, aunque no haya wifi."],["Añadiría la mano de obra de instalación y puesta en marcha.","Un técnico sincronizaría los tres nodos y ensayaría la descarga del parque","para poder comparar lecturas del mismo instante."]],"rubric":["Identifico dos partidas de coste diferentes.","Explico qué necesidad resuelve cada una.","Utilizo la falta de wifi, la recogida diaria o la comparación entre los tres puntos."],"other":"También sería válida una partida de desarrollo del panel si precisas qué función se programa y por qué se necesita. Los precios no aparecen en el enunciado."},{"pts":1.0,"name":"Elegir un método","ask":"Razone qué metodología de trabajo emplearía para desarrollar el programa de visualización.","hot":1,"hint":"Se pregunta por el programa. Identifica quién lo prueba, qué se entrega primero y cómo influye una observación en la siguiente versión.","poor":"Usaría Agile porque es una metodología flexible y facilita el trabajo en equipo.","answer":[["Aplicaría una metodología ágil con entregas semanales.","En la primera versión, los profesores compararían las lecturas del patio y de la entrada. Si piden ver también el parque a la misma hora, probarían ese filtro en la siguiente versión.","Así se comprueba la utilidad de la gráfica con sus usuarios y se corrigen los requisitos antes de completar el programa."]],"rubric":["Elijo un método y describo una práctica propia de él.","Relaciono la revisión con una mejora y su efecto.","Concreto quién prueba qué función del panel y cuándo."],"other":"Un enfoque mixto también se puede defender si explicas qué se fija de antemano y qué se revisa. La pregunta se centra en el programa, aunque el montaje físico esté cerrado."}]},{"id":"01B","title":"El aviso urgente","scene":"campus","ref":"M27","theme":"Cambio de requisito","story":"El ayuntamiento instalará tres nodos para medir partículas finas en la entrada de un instituto, en su patio y en un parque. Solo el parque carece de wifi. Hay cobertura móvil en las tres zonas. Ahora cada lectura debe aparecer en el panel municipal en menos de un minuto. El profesorado probará cada semana las gráficas y pedirá cambios antes de la entrega.","hot":[["Entrada","El requisito de tiempo se aplica a los tres puntos. La entrada cuenta con wifi."],["Patio","El profesorado sigue probando el panel. El plazo de visualización también debe comprobarse."],["Parque","Hay cobertura móvil. Guardar aquí una lectura hasta la tarde ya no cumple el encargo."]],"parts":[{"pts":1.0,"name":"Rehacer el presupuesto","ask":"Analice dos partidas que incluiría en el presupuesto de la red y justifique brevemente su necesidad.","hot":2,"hint":"Identifica el requisito que ha cambiado. ¿Qué coste de compra y qué servicio periódico permitirían cumplirlo?","poor":"Repetiría el presupuesto anterior porque sigue habiendo tres sensores en los mismos lugares.","answer":[["Incluiría una partida de equipos de comunicación.","Dotaría al nodo del parque de un módem celular compatible con la cobertura disponible","para enviar cada lectura sin esperar a que alguien recoja la tarjeta."],["Prevería otra partida de servicio de datos.","Contrataría una tarifa para la línea móvil del parque durante el periodo de funcionamiento","para que se puedan recibir los datos en menos de un minuto. Comprobaría ese plazo con envíos de prueba."]],"rubric":["Distingo equipos y servicio u otras dos partidas pertinentes.","Explico el papel de cada coste en el envío.","Respondo a la ausencia de wifi y al nuevo plazo."],"other":"También se puede presupuestar la prueba de latencia. El registro local puede conservarse como respaldo, pero por sí solo no satisface el nuevo requisito."},{"pts":1.0,"name":"Revisar el programa","ask":"Razone qué metodología de trabajo emplearía para desarrollar el programa de visualización.","hot":1,"hint":"¿Debe cambiar el método o lo que vais a comprobar en cada iteración? Piensa cómo detectar un retraso.","poor":"Haría lo mismo que antes porque Agile sirve para todos los proyectos.","answer":[["Mantendría un desarrollo ágil por iteraciones.","Probaría primero el envío desde el parque y mediría el tiempo hasta que cada dato aparece en el panel. En la revisión semanal se estudiarían las lecturas que tardaron un minuto o más.","Así el equipo puede corregir los retrasos antes de ampliar las funciones gráficas."]],"rubric":["Identifico una metodología y cómo se organiza.","Justifico qué riesgo se reduce al probar antes.","La prueba mide el tiempo desde el parque hasta la visualización."],"other":"Puede mantenerse el método. Cambian la prioridad de las entregas y la prueba de aceptación."}]},{"id":"02","title":"Registros duplicados","scene":"campus","ref":"R1","theme":"Trabajo en equipo y método","story":"Un grupo programa los nodos de una red de calidad del aire y otro desarrolla el panel. Al recuperar la conexión, el nodo del parque reenvía lecturas y el panel las cuenta dos veces. Los grupos usan códigos distintos para el mismo nodo. La aplicación se actualizará mientras siga funcionando la red.","hot":[["Entrada","El equipo de los nodos llama A al de la entrada. El panel lo reconoce como 01."],["Patio","El técnico del panel necesita conocer el código, la hora y la unidad de cada valor recibido."],["Parque","Tras un corte vuelve a llegar la misma lectura. El panel añade una fila nueva."]],"parts":[{"pts":1.0,"name":"Prevenir el fallo","ask":"Razone dos técnicas de trabajo en equipo que podrían haber evitado los fallos descritos.","hot":2,"hint":"Explica qué harían juntos ambos grupos. Una medida debe evitar confundir los códigos y la otra detectar la repetición.","poor":"Se necesita liderazgo, buena comunicación, compañerismo y organización.","answer":[["Acordaría un protocolo común en una reunión de coordinación.","Los dos grupos documentarían el mismo identificador para cada nodo y el formato de la hora.","Así el panel reconocería el origen de cada lectura."],["Organizaría una prueba de integración conjunta.","Ambos equipos simularían un corte en el parque y comprobarían que un reenvío del mismo registro se contabiliza una sola vez.","Esto permite detectar duplicados antes de publicar la versión."]],"rubric":["Propongo dos técnicas de colaboración diferentes.","Relaciono cada técnica con un fallo que evita.","Aparecen los dos equipos y los códigos o reenvíos concretos."],"other":"Reescribir la base de datos puede ser una solución técnica. Si te piden trabajo en equipo, explica quién acuerda, revisa y comprueba el cambio."},{"pts":1.0,"name":"Organizar entregas","ask":"Elija y justifique una metodología para mantener y mejorar este programa con la red en servicio.","hot":1,"hint":"¿Qué versión entregarías primero? ¿Cómo comprobarías el resultado sin perder datos reales?","poor":"Utilizaría Scrum porque tiene reuniones y todo el mundo habla.","answer":[["Usaría Scrum con ciclos cortos.","En el primero, el equipo unificaría los códigos y probaría en una copia que un reenvío del parque no duplica datos. En la revisión, el personal del panel validaría los recuentos.","Así se corrige primero el fallo que falsea la información y se reduce el riesgo de introducir nuevos errores en la red activa."]],"rubric":["Elijo un método con una práctica reconocible.","Explico por qué conviene ordenar y comprobar las mejoras.","Vinculo la primera entrega a los duplicados de la red en uso."],"other":"También encaja Kanban si se explica la prioridad de las incidencias, el límite de tareas simultáneas y el control antes de desplegar."}]},{"id":"03","title":"Ampliación de la red","scene":"campus","ref":"M25","theme":"Documentación y sostenibilidad","story":"Una empresa añadirá seis nodos a una red municipal de calidad del aire que ya tiene tres. Se reutilizarán postes autorizados. Cada nodo nuevo llevará un sensor y una caja ventilada. El cliente quiere revisar el panel por zonas antes de instalar el lote. El personal de mantenimiento viaja en furgoneta para inspeccionar cada punto.","hot":[["Red actual","Los tres nodos verdes siguen en servicio. El nuevo contrato añade seis."],["Montaje","Los seis nuevos puntos se representan en naranja. Ya existen postes autorizados. Cada nodo añadido necesita un sensor y una caja."],["Servicio","Mantenimiento se desplaza para revisar incluso los nodos que funcionan correctamente."]],"parts":[{"pts":1.0,"name":"Planificar la ampliación","ask":"Justifique un método de trabajo para coordinar el montaje del lote y la revisión del panel con el cliente.","hot":1,"hint":"¿Qué decisiones están fijadas? ¿Qué parte del proyecto podría cambiar cuando el cliente vea el primer resultado?","poor":"Haría un proyecto ágil y en cascada para aprovechar las ventajas de ambos.","answer":[["Adoptaría un enfoque mixto.","Planificaría en secuencia el montaje de una unidad, su prueba y la instalación de las otras cinco. En paralelo haría revisiones cortas del panel por zonas con el cliente.","Así se evita repetir un fallo físico en el lote y se ajusta la pantalla antes de instalar todos los nodos."]],"rubric":["Explico cómo organizo las partes fija y revisable.","Justifico la ventaja de cada manera de trabajar.","Relaciono la unidad piloto, las cinco restantes y la revisión del panel."],"other":"Una planificación ágil de todo el encargo también es defendible si se describen entregas verificables que incluyan el montaje."},{"pts":0.5,"name":"Documentación","ask":"Indique qué documentos técnicos elaborarían y concrete qué incluiría cada uno en esta ampliación.","hot":0,"hint":"Sigue un sensor desde la decisión de compra hasta la instalación. Distingue cantidad, precio, condición y evidencia.","poor":"El proyecto tendrá memoria, planos, pliego, mediciones, presupuesto y anexos.","answer":[["La memoria justificaría la ampliación por zonas.","El plano de conjunto distinguiría los tres nodos existentes de los seis nuevos en postes disponibles.","El pliego exigiría que las cajas dejen circular el aire y que el panel reciba datos de cada nodo."],["Las mediciones recogerían seis sensores y seis cajas. El presupuesto","multiplicaría esas cantidades por los precios unitarios y añadiría el montaje.","Los anexos aportarían las fichas y los ensayos que justifican la solución."]],"rubric":["Distingo función, representación, exigencia, cantidad, coste y evidencia.","El contenido propuesto corresponde al documento correcto.","Documento las seis unidades nuevas y la instalación concreta."],"other":"Si escribes nueve sensores en la compra, estás contando las tres unidades que ya existían. La concentración de partículas pertenece al registro ambiental."},{"pts":0.5,"name":"Dos mejoras","ask":"Analice dos medidas para mejorar la sostenibilidad de la ampliación.","hot":2,"hint":"Busca un efecto del montaje y otro de los desplazamientos durante el uso de la red.","poor":"Utilizaría energías renovables y respetaría el medioambiente.","answer":[["Reduciría el consumo de materiales","aprovechando los postes autorizados tras verificar su capacidad.","Se evitan nuevos soportes y las obras asociadas."],["Reduciría los desplazamientos","incorporando avisos de fallo y agrupando las visitas a los seis nodos.","Así se consume menos combustible en las revisiones en furgoneta."]],"rubric":["Aporto dos actuaciones distintas.","Explico qué impacto reduce cada una y por qué.","Uso los postes y la forma de mantenimiento del caso."],"other":"La mera medición de partículas no reduce las emisiones. Justifica un cambio en el diseño o en la operación."}]},{"id":"04","title":"Decidir antes de fabricar","scene":"bench","ref":"EX","theme":"Refuerzo de viabilidad y validación","story":"Se medirán partículas finas en un parque con cobertura móvil y sin wifi. El cliente acepta recoger los datos una vez al día y fija 760 € para el lanzamiento. La opción wifi sin memoria local cuesta 672 €. Con registro local y reloj serían 708 € en total y con red móvil, 888 €. En una prueba se ha observado que la tapa del prototipo obstruye la entrada de aire. El pliego admite un error medio absoluto de hasta 3 µg/m³ frente a la referencia.","hot":[["Toma de aire","La primera cubierta obstruye el paso. Se plantea una segunda versión con entrada protegida."],["Memoria","La tarjeta conserva cada lectura junto con la hora para recuperarla al final del día."],["Referencia","El prototipo se compara con otro equipo en el mismo lugar y en los mismos instantes."]],"parts":[{"pts":1.0,"name":"Viabilidad","ask":"Justifique la viabilidad técnica y económica de una alternativa y explique por qué descartaría las otras dos.","hot":1,"hint":"Una opción debe resolver la toma de datos en el parque y respetar el tope de gasto. Comprueba ambas cosas por separado.","poor":"El proyecto es viable porque existen sensores en el mercado y hay dinero.","answer":[["Técnicamente elegiría el registro local con reloj.","El parque no tiene wifi y se permite la descarga diaria,","por lo que se conservan las lecturas con su hora. Solo wifi dejaría esa zona sin registrar."],["Económicamente,","los 708 € dejan 52 € hasta el límite de 760 €.","La red móvil lo excede en 128 € y su transmisión inmediata no es necesaria para este encargo."]],"rubric":["Analizo por separado la técnica y la economía.","Justifico la elección y el descarte de las otras dos opciones.","Uso la descarga diaria, la falta de wifi y los importes correctos."],"other":"Este ejercicio amplía la práctica. El desglose de estudios no es una predicción de la siguiente PAU."},{"pts":1.0,"name":"Probar y documentar","ask":"Diseñe una prueba para decidir si acepta la nueva tapa e indique cómo dejaría constancia del resultado.","hot":2,"hint":"Cambia solo la tapa. Identifica qué compararás, qué mantendrás fijo, qué umbral usarás y en qué documento quedará el resultado.","poor":"Probaría la nueva tapa y, si parece que funciona mejor, instalaría todos los nodos.","answer":[["Haría un ensayo comparativo.","Probaría ambas tapas en el mismo nodo junto a la referencia, manteniendo el montaje y el intervalo, con lecturas emparejadas y condiciones comparables.","Calcularía la media de las diferencias absolutas de cada versión para cuantificar el error."],["Aplicaría el criterio del pliego.","Aceptaría la segunda tapa si el error no supera 3 µg/m³ y archivaría datos y cálculos en el anexo de ensayos.","Así se puede verificar la decisión y actualizar el plano de montaje antes de fabricar el lote."]],"rubric":["Defino un ensayo y un registro de la decisión.","Explico cómo aislar el cambio y comparar los errores.","Aplico el umbral de la tapa al nodo del parque."],"other":"Una mejora relativa puede seguir incumpliendo el pliego. Bajar de 7 a 4 µg/m³ sería mejorar, pero aún no permitiría aceptar la tapa."}]},{"id":"05","title":"La planta y el aire","scene":"plant","ref":"E25","theme":"Dos objetos en una pregunta","story":"Se proyecta una instalación municipal para clasificar y reciclar residuos a las afueras de una población. Se quieren reducir las molestias al vecindario. En paralelo, un equipo desarrollará una aplicación que mostrará en tiempo real los datos de calidad del aire de varios puntos de la localidad.","hot":[["Planta","La construcción exige obra, equipos de clasificación y montaje. ¿Qué documento valora esas partidas?"],["Aplicación","Los sensores envían datos desde distintos lugares. Puede fallar solo una conexión."],["Viviendas","Hay que limitar los efectos sobre el entorno a lo largo de la vida de la instalación."]],"parts":[{"pts":0.5,"name":"Documento económico","ask":"Identifique y justifique el documento que permitiría detallar el coste de la planta.","hot":0,"hint":"Localiza el objeto de este apartado. Es la planta completa. Describe cómo se llega a su coste.","poor":"El presupuesto es un documento en el que se pone lo que cuesta el proyecto.","answer":[["Elaboraría el presupuesto.","Desglosaría la obra civil, los equipos de clasificación y su montaje. Multiplicaría las cantidades por los precios unitarios y sumaría los importes","para que el municipio conozca el coste de construir y poner en marcha la planta."]],"rubric":["Identifico el presupuesto.","Explico cómo se obtiene el coste y para qué se usa.","Incluyo partidas de la planta de residuos."],"other":"Las mediciones aportan cantidades. Por sí solas no indican el importe."},{"pts":1.0,"name":"Método del programa","ask":"Justifique una metodología adecuada para desarrollar la aplicación de vigilancia del aire.","hot":1,"hint":"Ahora cambia el objeto. ¿Quién probaría la primera versión del programa? ¿Qué fallo se podría descubrir antes de integrar todos los puntos?","poor":"Instalaría sensores y controlaría las emisiones de la planta para evitar contaminar.","answer":[["Aplicaría un desarrollo ágil por iteraciones.","Primero mostraría a los técnicos municipales las lecturas en directo de un punto. Tras su revisión incorporaría un aviso si la estación deja de actualizarse y lo probaría simulando un corte antes de añadir los demás puntos.","Así se detectan pronto fallos de comunicación y se evita interpretar como actual un dato antiguo."]],"rubric":["Identifico y desarrollo una metodología.","Justifico qué permite detectar o mejorar.","Trabajo sobre la aplicación y sus estaciones en tiempo real."],"other":"Aquí se evalúa el método para desarrollar la aplicación. Nombrar la planta o instalar sensores sin explicar cómo se prueba el programa deja la pregunta sin contestar."},{"pts":0.5,"name":"Sostenibilidad","ask":"Razone dos actuaciones que harían más sostenible la planta de residuos.","hot":2,"hint":"Vuelve a la instalación. Piensa en un efecto sobre los vecinos y otro sobre los materiales.","poor":"Hay que contaminar menos y conseguir que la gente recicle más.","answer":[["Controlaría los olores","cerrando la zona de descarga y tratando el aire extraído con un biofiltro,","lo que reduciría molestias en las viviendas próximas."],["Mejoraría la separación de materiales","con una línea que recupere los metales de los residuos,","para reducir los rechazos que terminan en vertedero y aprovechar recursos."]],"rubric":["Incluyo dos medidas distintas.","Explico cómo reducen dos impactos.","Las medidas actúan sobre la planta o su entorno."],"other":"Medir el aire solo informa. Para reducir molestias hay que actuar sobre la fuente o el proceso."}]},{"id":"06","title":"Quince aerogeneradores","scene":"wind","ref":"O25","theme":"Cuatro razones y una metodología","story":"Una central eólica incorporará quince aerogeneradores. Habrá que adaptar accesos y conexiones y ampliar el control. La empresa encarga también una aplicación que muestre el rendimiento de cada máquina en directo y ayude a acortar las paradas.","hot":[["Entorno","La ampliación ocupa una zona en la que ya hay instalaciones y caminos."],["Turbinas","La ubicación de las nuevas máquinas afecta al entorno natural y a los vecinos."],["Control","Los responsables quieren identificar qué turbina se ha detenido y cuánto tiempo lleva así."]],"parts":[{"pts":1.0,"name":"Cuatro aspectos","ask":"Razone cuatro aspectos que tendría en cuenta para hacer más sostenible esta ampliación.","hot":1,"hint":"Cuenta cuatro efectos diferentes. Para cada uno indica una medida y el efecto que cabe esperar en esta central.","poor":"La energía eólica es renovable, limpia, ecológica y sostenible.","answer":[["1. Para proteger la fauna,","situaría los nuevos rotores fuera de rutas sensibles de aves","y reduciría el riesgo de colisiones."],["2. Para limitar la ocupación de suelo,","usaría los accesos existentes","y evitaría abrir nuevas pistas."],["3. Para reducir el ruido,","estudiaría la distancia de las máquinas a las viviendas","y alejaría las posiciones que generasen mayores molestias."],["4. Para reducir residuos,","prevería la recogida de aceites y la recuperación de piezas sustituidas","para limitar vertidos y el descarte de materiales."]],"rubric":["Doy cuatro ideas diferenciadas, cada una con una actuación.","Cada medida tiene un efecto explicado.","Hablo de la ampliación de esa central y de su entorno."],"other":"Cuatro adjetivos que repiten una sola ventaja no equivalen a cuatro argumentos. Se pueden usar otras medidas si están justificadas."},{"pts":1.0,"name":"Supervisión","ask":"Justifique cómo organizaría el desarrollo del programa de supervisión para reducir los tiempos de parada.","hot":1,"hint":"No se pide organizar la obra. Concreta qué vería mantenimiento en la primera versión y qué mejoraría en la siguiente.","poor":"Elegiría una metodología rápida para instalar los aerogeneradores cuanto antes.","answer":[["Desarrollaría el programa con iteraciones ágiles.","Probaría en una turbina el aviso de parada y pediría a mantenimiento que comprobase si identifica el equipo y la avería. Después ajustaría los avisos y los extendería a las quince máquinas.","Así se pueden reducir los avisos erróneos y el tiempo hasta la intervención."]],"rubric":["Elijo un método y una secuencia de entregas.","Explico por qué la revisión reduce tiempos de parada.","Identifico turbinas, avisos y personal de mantenimiento."],"other":"También puede justificarse un despliegue piloto progresivo con pruebas de aceptación. Hay que relacionar el método con la utilidad de la supervisión."}]},{"id":"07","title":"La cubierta del colegio","scene":"solar","ref":"R3","theme":"Sostenibilidad y presupuesto","story":"Un colegio estudia generar electricidad mediante paneles solares en su cubierta. Actualmente parte de la electricidad que consume se obtiene a partir de combustibles fósiles. El centro quiere comparar ambas opciones y conocer los costes de instalar el sistema.","hot":[["Cubierta","Existe superficie en el edificio. Hay que sujetar los módulos al tejado."],["Producción","La producción fotovoltaica puede cubrir parte de los consumos diurnos."],["Centro","El colegio seguirá necesitando electricidad cuando la producción solar sea insuficiente."]],"parts":[{"pts":1.0,"name":"Dos argumentos","ask":"Razone dos ventajas de sostenibilidad de la fotovoltaica frente a la generación fósil actual del centro.","hot":1,"hint":"Distingue las emisiones durante la producción y el consumo de recursos. Evita prometer que el colegio dejará de usar la red.","poor":"La solar es buena para el planeta porque es verde y no contamina nada.","answer":[["Disminuirían las emisiones asociadas al uso de electricidad.","Cuando el colegio consuma la producción del tejado en lugar de electricidad de origen fósil,","evitará la combustión correspondiente y parte de sus emisiones de CO₂."],["Se conservarían recursos no renovables.","Aprovechar la radiación solar para los consumos diurnos del centro","reduce la cantidad de gas o carbón que habría que extraer y quemar."]],"rubric":["Distingo dos ventajas de sostenibilidad.","Razono cada efecto con una comparación causal.","Conecto la cubierta y el consumo del colegio con la sustitución parcial de energía fósil."],"other":"Fabricación y retirada también tienen impactos. Limita la afirmación al alcance que puedes defender."},{"pts":1.0,"name":"Dos partidas","ask":"Analice dos partidas económicas del presupuesto de instalación en la cubierta.","hot":0,"hint":"Dos partidas deben ser conceptos de gasto diferenciados. Indica qué incluye cada una y para qué sirve.","poor":"El presupuesto tendrá paneles solares, materiales y otras cosas.","answer":[["Incluiría el suministro de equipos.","Los módulos de la cubierta y el inversor","permiten generar electricidad y convertirla en corriente alterna utilizable en el edificio."],["Añadiría la instalación y puesta en servicio.","Presupuestaría las horas de fijación al tejado, conexionado y pruebas eléctricas","para asegurar el anclaje y verificar el funcionamiento antes de entregar la instalación."]],"rubric":["Analizo dos partidas económicas distintas.","Explico la necesidad de ambas.","Identifico componentes y tareas propios del tejado del centro."],"other":"Si el enunciado no ofrece precios, se justifica el contenido de cada partida. No es preciso inventar importes."}]},{"id":"08","title":"Paquetes sin confirmar","scene":"factory","ref":"R1","theme":"Prevención de errores y método","story":"Una fábrica de componentes electrónicos tiene problemas con el programa que registra los envíos a otras empresas y su recepción. Los datos de expedición y entrega no siempre coinciden. El equipo interno de programación se ocupa de mantener la aplicación.","hot":[["Expedición","Cuando un paquete sale, el programa registra el envío y su identificador."],["Recepción","El destinatario comunica la entrega. Debe asociarse al envío correcto."],["Desarrollo","El equipo interno programa y modifica las dos partes del sistema."]],"parts":[{"pts":1.0,"name":"Prevención","ask":"Razone qué técnicas de trabajo en equipo podrían haber evitado discrepancias entre los registros.","hot":0,"hint":"No se conoce la causa exacta. Plantea una causa posible con prudencia y una práctica colectiva que la prevenga.","poor":"Los programadores deben esforzarse más y tener buena comunicación.","answer":[["Acordaría en reuniones de coordinación un protocolo de datos.","Expedición y recepción usarían el mismo identificador de paquete y la misma definición de «entregado».","Así una confirmación se asignaría al envío correcto."],["Establecería revisiones por pares.","Antes de publicar un cambio, otro programador seguiría un pedido de prueba hasta su recepción","para descubrir si la actualización rompe el intercambio de datos."]],"rubric":["Identifico prácticas de equipo concretas.","Explico el fallo que evita cada una.","Relaciono el trabajo de programación con los envíos y las recepciones."],"other":"También caben reparto de responsabilidades o liderazgo técnico si se explica qué módulo supervisaría cada persona y cómo evitaría errores."},{"pts":1.0,"name":"Metodología","ask":"Justifique una metodología de trabajo para el equipo que mantiene este programa.","hot":1,"hint":"Elige una forma de organizar las correcciones y comprueba su efecto en un envío completo.","poor":"Agile es flexible y la usaría porque hoy se trabaja así.","answer":[["Usaría un enfoque ágil con un tablero Kanban para las incidencias.","Daría prioridad a las confirmaciones sin envío asociado, limitaría las correcciones simultáneas y exigiría una prueba de envío y recepción antes de cerrar cada incidencia.","Así se atienden primero los errores que impiden saber si un paquete llegó y se comprueba su solución."]],"rubric":["Elijo una metodología y explico sus prácticas.","Relaciono la prioridad y la prueba con la fiabilidad del programa.","El ejemplo sigue el paquete hasta la recepción."],"other":"La orientación del examen propone un enfoque ágil. Una alternativa sería Scrum, con una primera entrega que valide el identificador del envío y una revisión con logística."}]},{"id":"09","title":"Lanzamiento de un videojuego","scene":"game","ref":"M27","theme":"Presupuesto y método en otro sector","story":"Un pequeño estudio está terminando su primer videojuego. Quiere publicarlo en los próximos meses y espera atraer a jugadores y crítica. Todavía está ajustando los gráficos y la jugabilidad. Se probarán versiones del producto antes del lanzamiento.","hot":[["Desarrollo","El equipo sigue programando y preparando recursos gráficos."],["Jugadores","Se observará a usuarios durante las pruebas de las primeras versiones."],["Lanzamiento","El calendario y la difusión condicionan la salida al mercado."]],"parts":[{"pts":1.0,"name":"Presupuesto del producto","ask":"Justifique brevemente qué incluiría al preparar el presupuesto del desarrollo y del lanzamiento.","hot":2,"hint":"Distingue crear, probar y dar a conocer el juego. Explica cómo valorarías cada grupo de costes.","poor":"Sumaría los gastos de materiales y de personal para saber el coste total.","answer":[["Separaría el trabajo y los medios de producción.","Valoraría las horas de programación, arte y pruebas por su tarifa, además de las licencias y equipos necesarios","para completar los gráficos y corregir fallos de jugabilidad."],["Incluiría también la promoción y distribución.","Presupuestaría el tráiler y la publicación en la plataforma elegida.","Al sumar las partidas se puede comprobar si el estudio puede financiar tanto el desarrollo como la salida al mercado."]],"rubric":["Organizo costes de producción y lanzamiento.","Explico para qué sirve cada grupo y cómo se valora.","Uso trabajos, herramientas y gastos propios del videojuego."],"other":"No hay una lista cerrada de partidas. Plantea gastos que sean coherentes con el producto y la fase de lanzamiento."},{"pts":1.0,"name":"Metodología del estudio","ask":"Razone qué metodología se adapta a este desarrollo y a la proximidad del lanzamiento.","hot":1,"hint":"¿Qué pueden descubrir los jugadores que el equipo no sabe al principio? Indica cómo se traduce en una versión mejor.","poor":"Usaría Agile porque se puede adaptar a cualquier circunstancia.","answer":[["Elegiría un enfoque ágil con Scrum, ciclos cortos y versiones jugables.","Tras observar si los jugadores se atascan en el primer nivel, el equipo priorizaría ajustar los controles y repetiría la prueba en la siguiente versión.","Así se corrigen problemas de jugabilidad antes de dedicar el tiempo restante a mejoras gráficas menos urgentes."]],"rubric":["Identifico un método y al menos una práctica concreta.","Justifico la ventaja de iterar con el plazo disponible.","La decisión nace de una prueba de jugabilidad."],"other":"Una respuesta alternativa puede empezar por la incertidumbre sobre los gustos del público y explicar cómo las pruebas guían el trabajo del estudio."}]}],refs={"M27": ["Modelo oficial 2026-2027", "Videojuego. Presupuesto y metodología. Dos apartados de 1 punto. Modelo en págs. 1, 4 y 5.", "https://www.uam.es/uam/media/doc/1606943008049/2027-modelo-tecnologia-e-ingenieria-ii.pdf"], "R3": ["PAU 2026, repertorio R3", "Cubierta solar. Dos argumentos de sostenibilidad y dos partidas. Orientaciones en pág. 5.", "https://www.uam.es/uam/media/doc/1607052159623/r3-2025-2026-tecnologiaingenieriaii.pdf"], "R1": ["PAU 2026, repertorio R1", "Fábrica. Prevención mediante trabajo en equipo y elección del método. Orientaciones en pág. 5.", "https://www.uam.es/uam/media/doc/1607052161072/r1-2025-2026-tecnologiaingenieriaii.pdf"], "E25": ["PAU 2025, extraordinaria", "Planta de residuos, aplicación para supervisar el aire y sostenibilidad. Reparto de 0,5 + 1 + 0,5.", "https://www.uam.es/uam/media/doc/1606998904161/tecnologia-ingenieria-ii-pau-extraordinaria-2025.pdf"], "O25": ["PAU 2025, ordinaria", "Ampliación eólica. Cuatro aspectos de sostenibilidad y desarrollo del programa de supervisión.", "https://www.uam.es/uam/media/doc/1606994680939/tecnologiaingenieriaii.pdf"], "M25": ["Modelo oficial 2024-2025", "Contenedores conectados. Método de trabajo, documentación particularizada y sostenibilidad.", "https://www.uah.es/export/sites/nuevauah/es/admision-y-ayudas/grados/pruebas-de-acceso/Evaluacion-para-el-Acceso-a-la-Universidad/examenes-y-criterios-de-correccion/.galleries/Galeria-de-Modelos-de-selectividad/627Mod25.pdf"], "ACT": ["Comisión de materia, 22 de octubre de 2026", "Anexo I, bloque 1, pág. 3. Conceptos aplicables, contexto, brevedad y valoración de la justificación.", "https://www.urjc.es/images/EstudiarURJC/Admision_matricula/grado/pruebas_acceso/actas/2026/4_ActaReuni%C3%B3n_2026-10-22_Tecnolog%C3%ADa%20e%20ingenieria%20II_urjc.pdf#page=3"], "EX": ["Ampliación de aula", "Viabilidad y prueba. Práctica adicional, sin atribuirla a una convocatoria.", ""]};
+const {sin,cos,hypot,abs,max,min,round,PI}=Math,TAU=2*PI,seq=n=>Array.from({length:n},(_,i)=>i);
+const navy='#113348',dark='#0b293b',mint='#0c7169',green='#136257',aqua='#8de4ce',gold='#ffd379',light='#e8f4f4',pale='#f1f6f7',slate='#486673',ice='#f8fbfb',red='#aa3b30',peach='#ffe6d8',pass='#d4f4e3',lav='#e3e7fb',indigo='#3d528a',blue='#216999',lineClr='#cddfe1';
+const rgb=s=>[1,3,5].map(i=>parseInt(s.substring(i,i+2),16)/255);
+const deskIds=['test','fix','retest','risk','agile','scope','qty','annex','spec','handover'];
+const points=[[-2.28,1.52], [.77,.92],[3.3,-.38]];
+function mesh(c){
+ const faces=[],tags=[],bench=c.scene==='bench';
+ function face(p,col,k=1){faces.push([p,rgb(col).map(z=>min(1,z*k))])}
+ function box(x,y,z,w,h,d,col,a=0){
+  let p=seq(8).map(i=>{let u=((i&1)-.5)*w,v=(((i>>1)&1)-.5)*h,t=(((i>>2)&1)-.5)*d;return [x+u*cos(a)+t*sin(a),y+v,z+t*cos(a)-u*sin(a)]});
+  for(let [ids,k] of [[[2,3,7,6],1.035],[[4,5,7,6],.93],[[1,3,7,5],.74],[[0,2,6,4],.82],[[0,1,5,4],.58],[[0,2,3,1],.79]])face(ids.map(i=>p[i]),col,k)
+ }
+ function cone(x,y,z,r,w,h,col,N=10){
+  let v=seq(N).map(i=>[cos(TAU*i/N),sin(TAU*i/N)]),p=v.map(([u,t])=>[x+u*r,y,z+t*r]),q=v.map(([u,t])=>[x+u*w,y+h,z+t*w]);
+  v.forEach(([u,t],i)=>{let j=(i+1)%N;face([p[i],q[i],q[j],p[j]],col,.82-.16*u+.08*t)});
+  face(q,col,1.03);face(p,col,.63)
+ }
+ function tree(x,z,t=1,f=0){
+  cone(x+.09,.012,z+.04,.41*t,.41*t,.01,'#79b590');
+  cone(x,0,z,.063*t,.046*t,.79*t,'#966647',6);
+  if(f%3===0){for(let j of [0,1,2])cone(x,(.44+.27*j)*t,z,(.49-.09*j)*t,.05*t,.68*t,['#238573','#2b9c78','#52b882'][j],8)}
+  else{
+   let col=f%3===2?'#8fbd54':'#3aa677';
+   cone(x,t*.45,z,t*.21,t*.49,t*.4,col,8);cone(x,.85*t,z,.49*t,.4*t,.44*t,col,8);cone(x,1.29*t,z,.4*t,.13*t,.23*t,col,8)
+  }
+ }
+ const pin=(x,y,z)=>tags.push({p:[x,y,z],s:'ABC'[tags.length]});
+ function blade(x,y,z,r,theta){
+  const ring=[[.08,-.035],[r*.3,-.081],[r,.025],[r*.94,.078],[r*.3,.097],[.08,.05]];
+  const pts=ring.map(([a,b])=>[x+a*cos(theta)-b*sin(theta),y+a*sin(theta)+b*cos(theta),z]);
+  face(pts,'#ffffff');face(pts.map(([u,v,z])=>[u,v,z-.07]),'#b3d5de');pts.forEach(([u,v,z],j)=>{let [i,k]=pts[(j+1)%pts.length];face([[u,v,z],[i,k,z],[i,k,z-.07],[u,v,z-.07]],'#adbfc3')})
+ }
+ function hall(x,z,w,d,h,col){
+  box(x,h/2,z,w,h,d,col);box(x,h+.042,z,w+.14,.12,d+.12,'#f8f0d7');
+  for(let i=0;i<5;i++)box(x+(i-2)*w*.19,.68*h,z+d/2+.03,w*.15,.22*h,.06,'#286171');
+  box(x,.258*h,z+d/2+.054,w*.27,h*.50,.06,'#38607a')
+ }
+ function crate(x,z,k=1){box(x,.32*k,z,.63*k,.56*k,.57*k,'#ecac64');box(x,.36*k,z,.092*k,.51*k,.579*k,'#ffdea6');box(x,.605*k,z,.083*k,.017*k,.575*k,'#fce5b2')}
+ if(['plant','factory','wind','game','solar'].includes(c.scene)){
+ let kind=c.scene;
+ box(0,-.24,0,9.43,.31,6.1,'#51908c');box(0,-.043,0,9.43,.10,6.10,kind==='game'?'#86bac3':kind==='factory'?'#c3d7da':'#abd9a1');
+ if(kind==='plant'){
+ box(-2.08,.022,0,4.96,.034,5.63,'#c7dad9');box(.78,.02,0,.57,.03,6,'#729fb9');
+ hall(-2.41,-.98,3.8,2.52,1.31,'#598696');
+ cone(-1.35,1.39,-1.34,.27,.25,1.05,navy);cone(-1.35,2.37,-1.34,.32,.32,.13,'#f68850');
+ box(-2.4,.267,1.5,2.96,.49,.79,slate);
+ for(let i=0;i<11;i++)box(-3.74+.268*i,.517,1.5,.22,.031,.78,'#9badaf');
+ for(let i=0;i<3;i++){box(-3.57+1.12*i,.77,1.5,.44,.49,.45,['#73cab0','#e69946','#5276af'][i]);hall(2.42+1.6*(i%2),-1.6+1.65*Math.floor(i/2),1.07,1.1,.83,'#dd9b73');tree(1.43,-2.14+i*1.04,.72,i)}
+ for(let [x,z] of [[-.08,.7],[1.81,1.8],[4.12,-.33]]){cone(x,0,z,.06,.044,.98,'#375f70');box(x,1.02,z,.32,.37,.31,'#1c8394');box(x,1.24,z,.39,.07,.39,'#f6efd5')}
+ box(3.43,.73,1.8,1.79,1.26,.15,navy);box(3.43,.74,1.89,1.64,1.09,.043,'#e2f5ef');
+ [2,3,1,4,3,5,4].forEach((v,i)=>box(2.78+i*.218,.31+.084*v,1.93,.12,.166*v,.044,'#20878e'));
+ pin(-2.95,1.54,-.58);pin(3.46,1.48,1.83);pin(3.42,1.09,-1.61)
+ }else if(kind==='wind'){
+ for(let [x,z,r,i] of [[-3.1,-.28,1.33,1],[.12,-1.49,1.1,2],[2.99,-.67,1.2,3]]){
+  cone(x,0,z,.42,.42,.11,'#b3c9c4');cone(x,.1,z,.134,.072,r*1.95,'#ebf3ee');
+  box(x,r*1.99,z,.35,.29,.69,'#e3f0ee');
+  for(let j=0;j<3;j++)blade(x,1.99*r,z+.36,r,TAU*j/3+.26*i);
+  box(x,1.99*r,z+.44,.197,.20,.15,'#125965')
+ }
+ box(0,.026,1.48,9.43,.032,.47,'#d7c6a9');for(let i=0;i<5;i++)tree(-4+i*1.1,2.45,.53,i);
+ hall(2.52,2.10,1.89,1.05,.82,'#de9663');
+ pin(-2,.033,1.44);pin(.14,2.38,-1.05);pin(2.54,1.1,2.2)
+ }else if(kind==='solar'){
+  box(-.73,.049,-.26,6.89,.114,4.78,'#e7d8c6');
+  hall(-.83,-.31,5.74,3.19,1.36,'#d39362');
+  for(let i=0;i<7;i++)for(let j=0;j<4;j++){let x=-3.11+.77*i,z=-1.42+.687*j;box(x,1.59,z,.68,.095,.59,'#29567f');box(x,1.642,z,.028,.011,.59,'#7da9ba');box(x,1.646,z,.681,.01,.021,'#7da9ba')}
+  for(let i=0;i<5;i++)tree(3.55,-2.33+i*1.1,.76,i);
+  box(1.44,.53,1.45,.66,.85,.39,slate);box(1.44,.64,1.665,.46,.24,.062,'#9fe4cf');
+  for(let x of [-3.46,-2.85,-2.24])box(x,.21,2.43,.4,.32,.42,'#60979a')
+  pin(-2.76,1.74,-.85);pin(.70,1.8,-.81);pin(1.42,1.07,1.62)
+ }else if(kind==='factory'){
+ hall(-3.24,-.01,2.61,2.92,1.69,'#de9268');hall(3.32,-.13,2.42,2.64,1.51,'#62a6ae');
+ box(0,.054,2.2,9.43,.087,1.29,slate);for(let i=-5;i<=5;i++)box(i*.87,.101,2.5,.44,.01,.043,'#ffffe9');
+ box(-.84,.49,2.14,1.95,.848,.82,'#fcf9e4');box(.48,.376,2.14,.656,.65,.82,'#f08b47');box(.48,.518,2.57,.356,.24,.025,'#345e76');for(let x of [-1.43,.52])box(x,.233,2.611,.37,.31,.096,navy);
+ for(let [x,z] of [[-2.44,1.63],[2.98,1.61],[3.6,1.63]])crate(x,z,.94)
+ box(0,.68,-1.31,2.91,1.34,.28,navy);box(0,.74,-1.145,2.7,1.06,.054,'#d5ebe7');
+ for(let j=0;j<3;j++){box(0,1.02-.27*j,-1.09,2.09,.063,.029,'#7b9fad');box(-.83,1.02-.27*j,-1.05,.17,.16,.031,j===1?'#de683f':mint)}
+ pin(-3.22,1.94,.26);pin(3.24,1.81,.16);pin(.015,1.51,-1.29)
+ }else{
+ box(0,.252,0,8.48,.46,4.87,'#e1d6b7');
+ box(-.27,.53,-1.45,2.8,.12,1.14,navy);box(-.27,1.38,-1.46,.51,1.46,.29,slate);
+ box(-.27,2.01,-1.31,4.89,2.53,.229,navy);box(-.27,2,-1.169,4.60,2.23,.093,'#5970a5');
+ for(let i=0;i<5;i++)box(-2.16+i*.88,1.15+.09*i,-1.084,.72,.189,.108,'#8de4ce');
+ box(.55,1.77,-1.052,.32,.33,.13,'#f9b251');box(1.59,2.29,-1.12,.041,1.43,.05,'#fffada');box(1.82,2.86,-1.074,.44,.239,.099,'#ff9671');
+ box(-.24,.57,.67,3.62,.143,1.05,navy);
+ for(let i=0;i<10;i++)for(let j=0;j<3;j++)box(-1.79+.341*i,.66,.36+.31*j,.29,.065,.253,i===0?'#77d6b6':'#f0fcf8');
+ box(2.99,.763,1.036,1.6,.424,.84,'#345376');
+ for(let i of [-1,1]){box(2.99+.58*i,.724,1.53,.43,.446,.66,'#345376');cone(2.99+i*.39,.95,1.04,.18,.18,.105,i===1?'#fa9963':'#78dbc5')}
+ for(let j=0;j<3;j++){box(-3.38,.68+j*.21,.92,1.15,.202,1.54,[navy,mint,'#f9bc51'][j]);box(-3.38,.68+j*.21,1.71,.89,.12,.035,'#ffffff')}
+ pin(-.94,.73,.77);pin(3.03,1.08,1.06);pin(-3.39,1.34,.86)
+ }
+ }else 
+ if(!bench){
+  box(0,-.26,0,9.7,.34,6.6,'#588c87');box(0,-.046,0,9.7,.092,6.6,'#b1da9c');
+  box(-3.52,.012,0,2.4,.022,6.58,'#cad9d7');box(-3.54,.034,0,1.65,.025,6.58,'#526976');
+  for(let i=-3;i<=3;i++)box(-3.54,.05,i,.045,.009,.42,'#eddb95');
+  for(let i=0;i<6;i++) box(-4.22+.27*i,.058,.61,.144,.014,.49,'#f8f6df');
+  for(let [x,z,col] of [[-3.98,-1.7,'#eb744a'],[-3.14,-.48,'#ecbf49'],[-3.96,2.18,'#5eaacf']]){
+   box(x,.227,z,.5,.28,.97,col);box(x,.405,z-.02,.435,.21,.53,'#284959');box(x,.52,z-.02,.44,.03,.54,col);
+   for(let q of [-1,1])for(let sign of [-1,1])box(x+.252*q,.146,z+sign*.315,.054,.21,.21,'#203946')
+  }
+  box(-.5,.018,-.22,3.8,.032,5.91,'#dedfd1');box(-.59,.67,-1.9,3.12,1.33,1.49,'#e39768');
+  box(-.58,1.37,-1.9,3.27,.14,1.65,'#f1e4c8');box(-.57,1.47,-1.92,2.8,.08,1.22,'#acaa99');
+  for(let i=0;i<5;i++)for(let j=0;j<2;j++)box(-1.59+i*.5,1.53,-2.16+j*.5,.442,.057,.43,'#41607b');
+  for(let i=0;i<6;i++)for(let j=0;j<2;j++){
+    box(-1.84+i*.499,.426+.54*j,-1.144,.352,.31,.033,'#2c5868');
+    box(-1.84+i*.499,.43+.54*j,-1.12,.032,.29,.02,'#d7e3dd');
+  }
+  box(-.62,.38,-1.02,.64,.76,.34,'#1d5560');box(-.62,.8,-.94,.97,.081,.68,'#fff0c8');
+  box(-.56,.048,1.06,2.22,.058,2.78,'#64bfb6');
+  for(let x of [-1.57,.45])box(x,.084,1.06,.023,.014,2.55,'#fff6df');
+  for(let z of [-.202,1.06,2.32])box(-.56,.084,z,2.06,.014,.03,'#fff6df');
+  cone(-.56,.082,1.06,.373,.373,.009,'#fff6df',24);cone(-.56,.092,1.06,.35,.35,.009,'#64bfb6',24);
+  for(let x of [-1.95,1.07])for(let z of [.03,1.18,2.33]){
+   box(x,.15,z,.26,.08,.56,'#bc7347');box(x,.074,z,.12,.15,.4,'#626959')
+  }
+  box(2.28,.031,0,.68,.054,6.58,'#f4dbab');box(3.42,.031,.18,2.55,.055,.59,'#f4dbab');
+  for(let i=0;i<4;i++){box(3.18+i*.32,.069,2.1,.28,.079,.76,'#437e8e');box(3.18+i*.32,.125,2.1,.24,.05,.71,'#5dadd1')}
+  ;[[1.83,-2.56],[2.93,-2.35],[4.15,-2.43],[3.7,-1.55],[4.46,-.72],[1.68,1.84],[2.85,1.37],[4.34,1.17],[2.9,2.75],[4.3,2.74],[-1.95,2.83],[1.52,-1.09]].forEach(([x,z],i)=>tree(x,z,.65+(i%4)*.095,i));
+  for(let i=0;i<3;i++){
+    let [x,z]=points[i],ready=true,sel=false;
+    let col=ready?mint:sel?'#df732c':'#2e7893';
+    cone(x,.075,z,.28,.28,.048,col,16);cone(x,.123,z,.065,.05,1.22,'#516873');
+    if(ready){box(x,1.13,z+.114,.33,.41,.19,'#fff9e0');box(x,1.34,z+.132,.39,.066,.26,'#07786b');for(let j=0;j<3;j++)box(x,1.02+j*.058,z+.215,.226,.025,.02,'#346176');box(x,1.262,z+.222,.049,.048,.03,'#05c792')}
+    else{box(x,1.27,z,.27,.25,.18,col);box(x,1.27,z+.103,.13,.1,.036,'#faf1ce')}
+    tags.push({p:[x,1.44,z],s:'ABC'[i],col,ready})
+  }
+
+  if(c.id==='03'){
+   let additions=[[-4.5,-1.07],[-2.24,-.58],[-.37,2.84],[1.44,.13],[2.10,2.95],[4.45,.52]];
+   additions.forEach(([x,z])=>{
+    cone(x,.07,z,.22,.21,.057,'#cf5c25',12);cone(x,.12,z,.051,.041,1.02,'#805e47');
+    box(x,1.01,z+.09,.34,.38,.21,'#ff9348');box(x,1.22,z+.09,.42,.069,.29,'#c75318');
+    for(let n=0;n<3;n++)box(x,.92+n*.066,z+.203,.22,.022,.02,navy)
+   });
+   tags[1].p=[-.37,1.31,2.84];
+  }
+
+ }else{
+ let blocked=true,err=false;
+  box(0,.02,0,6.52,.22,4,'#92b9be');box(0,.161,0,6.34,.08,3.86,'#e2edeb');
+  for(let i=-2;i<=2;i++){box(i,.21,0,.018,.012,3.76,'#b0c9cb');box(0,.209,i*.75,6.28,.012,.018,'#b0c9cb')}
+  box(-.6,.36,0,2.83,.3,2.48,'#486674');
+  box(-.6,.603,0,2.57,.19,2.26,'#1b8168');
+  for(let i=0;i<10;i++)for(let z of [-.981,.981])box(-1.693+.23*i,.732,z,.09,.071,.105,'#efca73');
+  box(-1.17,1.017,-.08,1.04,.67,1.36,'#283f54');box(-1.17,1.386,-.08,.94,.085,1.21,'#95aeb7');
+  cone(-1.17,1.426,-.05,.39,.39,.06,'#243b4b',24);
+  cone(-1.17,1.491,-.05,.116,.116,.06,'#b7d1d2',14);
+  for(let i=0;i<6;i++)box(-1.17+.234*cos(i*PI/3),1.511,-.05-.234*sin(i*PI/3),.20,.04,.067,'#537180',i*PI/3);
+  box(-.011,.86,-.18,.79,.33,1.22,'#326695');box(-.014,1.074,-.39,.6,.116,.64,'#bdc9ce');box(.03,1.056,.232,.48,.062,.36,'#263b4e');
+  box(-.012,1.105,.626,.58,.087,.38,'#efb243');
+  for(let j=0;j<5;j++)box(-.21+.09*j,1.16,.71,.041,.045,.16,'#ffe9a8');
+  box(-.61,.91,1.158,2.85,.88,.133,'#daeedf');
+  for(let j=0;j<4;j++)box(-1.17,.77+.131*j,1.238,.96,.062,.028,'#354e57');
+  if(blocked)box(-1.17,err?1.00:.926,1.297,1.12,err?.64:.432,.092,'#e0764f');
+  box(-.6,2.30,-1.06,3.13,.14,2.68,'#13776d');
+  box(-.6,2.20,.21,3.13,.19,.107,'#2d8e82');
+  for(let side of [-1,1])box(-.60+1.411*side,2.19,-1.06,.07,.159,2.56,'#2b8a80');
+  box(1.944,.729,0,1.38,1.06,1.84,'#264e63');box(1.944,1.32,0,1.39,.15,1.86,'#527687');box(1.944,1.411,-.311,1.06,.085,.682,'#a2ecd4');
+  for(let j=0;j<5;j++)box(1.944,1.405,.185+.095*j,1.03,.026,.057,'#153f51');
+  for(let j=0;j<3;j++)box(1.594+j*.352,.821,.941,.116,.126,.055,['#fdab61','#5ae7bc','#deedac'][j]);
+  tags.push({p:[-1.18,1.188,1.36],s:'1',col:blocked?red:mint},{p:[.05,1.06,.64],s:'2',col:blue},{p:[1.99,1.43,-.1],s:'3',col:indigo})
+ }
+ return {faces,tags,bench,big:c.scene==='wind'||c.scene==='game'}
+}
+let raster=null,zbuf=null,px=null;
+function modelImage(m,rot,pit){
+ const W=1320,H=830;
+ if(!raster){raster=document.createElement('canvas');raster.width=W;raster.height=H;px=raster.getContext('2d').createImageData(W,H);zbuf=new Float32Array(W*H)}
+ const pixels=new Uint32Array(px.data.buffer);pixels.fill(0);zbuf.fill(-1e8);
+ let a=rot,b=pit,ct=cos(b),st=sin(b),ca=cos(a),sa=sin(a),factor=m.bench?150: m.big?87:100;
+ function p([x,y,z]){
+ let X=x*ca-z*sa,Z=x*sa+z*ca;
+ return [W*.5+factor*X,H*(m.big?.598:.55)+factor*(st*Z-ct*(y-(m.bench?1.05:.36))),st*y+ct*Z]
+ }
+ function tri(a,b,c,co){
+ let x=a[0],y=a[1],u=b[0]-x,v=b[1]-y,q=c[0]-x,r=c[1]-y,d=u*r-v*q;if(abs(d)<.003)return;
+ let x1=max(0,Math.ceil(min(x,b[0],c[0]))),x2=min(W-1,Math.floor(max(x,b[0],c[0]))),y1=max(0,Math.ceil(min(y,b[1],c[1]))),y2=min(H-1,Math.floor(max(y,b[1],c[1])));
+ for(let j=y1;j<=y2;j++){
+  for(let i=x1,k=j*W+x1;i<=x2;i++,k++){
+   let f=((i-x)*r-(j-y)*q)/d,t=((j-y)*u-(i-x)*v)/d;
+   if(f<-.00001||t<-.00001||t+f>1.00001)continue;
+   let h=a[2]+f*(b[2]-a[2])+t*(c[2]-a[2]);
+   if(h>zbuf[k]){zbuf[k]=h;pixels[k]=co}
+  }
+ }
+ }
+ for(let [vs,col] of m.faces){let pts=vs.map(p),[r,g,b]=col.map(k=>round(255*k)),c=0xff000000|(b<<16)|(g<<8)|r;for(let i=1;i<pts.length-1;i++)tri(pts[0],pts[i],pts[i+1],c)}
+ raster.getContext('2d').putImageData(px,0,0);
+ return {raster,tags:m.tags.map(t=>({...t,xy:p(t.p)}))}
+}
+
+
+let g;
+function rect(x,y,w,h,c,r=0){g.fillStyle=c;if(!r){g.fillRect(x,y,w,h);return}g.beginPath();g.roundRect(x,y,w,h,r);g.fill()}
+function dot(x,y,r,c){g.fillStyle=c;g.beginPath();g.arc(x,y,r,0,TAU);g.fill()}
+function path(p,c,w=2){g.strokeStyle=c;g.lineWidth=w;g.lineJoin='round';g.beginPath();p.forEach(([x,y],j)=>j?g.lineTo(x,y):g.moveTo(x,y));g.stroke()}
+function line(x,y,X,Y,c=lineClr,w=2){path([[x,y],[X,Y]],c,w)}
+function font(sz,b){g.font=(b?'bold ':'')+sz+'px Arial, DejaVu Sans, sans-serif'}
+function text(s,x,y,sz=28,c=navy,b=true,align='left',mw=1060){font(sz,b);g.fillStyle=c;g.textAlign=align;g.textBaseline='middle';g.fillText(String(s),x,y,mw)}
+function mid(t,x,y,size,c=navy,mw=1020,b=true){text(t,x,y,size,c,b,'center',mw)}
+function wrap(s,x,y,w,sz,dy,col=navy,b=true,limit=15){
+ font(sz,b);let lines=[],l='';for(let word of s.split(' ')){let a=(l+' '+word).trim();if(l&&g.measureText(a).width>w){lines.push(l);l=word}else l=a}if(l)lines.push(l);
+ for(let [i,l] of lines.entries())if(i<limit)text(l,x,y+dy*i,sz,col,b,'left',w);
+ return lines.length
+}
+const texts=['Entrada','Patio','Parque'],cols=[blue,mint,indigo];
+
+let labMode=0;
+const daily=[
+ 'Un dato del parque','Lectura tomada a las 10:00:00',
+ ['Con memoria y recogida diaria',['Captura','10:00:00'],['En el panel','17:00:00'],'7 horas hasta la consulta'],
+ ['Con transmisión móvil',['Captura','10:00:00'],['En el panel','10:00:38'],'38 segundos hasta la consulta'],
+ '¿Qué coste justificarías si la consulta puede esperar hasta la tarde?'
+];
+const labs=[daily,[...daily.slice(0,4),'Ahora hay menos de un minuto. ¿Qué partida añadirías y qué comprobarías antes de contratar?'],
+ ['Vuelve la conexión','Un registro del parque se reenvía tras un corte.',
+ ['Sin comprobar el identificador',['Registro P-03','2 filas'],['Medidas reales','1 lectura'],'El panel cuenta dos veces la misma medida.'],
+ ['Con una regla común para los reenvíos',['Registro P-03','1 fila'],['Medidas reales','1 lectura'],'El segundo envío conserva el identificador inicial.'],
+ '¿Qué deben acordar los dos equipos? ¿Qué prueba conjunta pondría de manifiesto el error?'],
+ ['Se amplía la red','Tres nodos siguen en servicio. Se instalan seis.',
+ ['Plano de conjunto',['Existentes','3 nodos'],['Nuevos','6 nodos'],'Se localizan 9 puntos en el plano final.'],
+ ['Mediciones de la ampliación',['Sensores','6 unidades'],['Cajas','6 unidades'],'Valora las cantidades nuevas para el presupuesto.'],
+ '¿Qué error cometerías al presupuestar nueve cajas? ¿Y si escribieras 14 µg/m³ en las mediciones de la obra?'],
+ ['Dos versiones de la tapa','La referencia da 10, 12 y 14 µg/m³ en cada ensayo.',
+ ['Tapa obstruida · lecturas de 6, 8 y 10 µg/m³',['Errores absolutos','4, 4 y 4'],['Media del error','4 µg/m³'],'(4 + 4 + 4) / 3 = 4 µg/m³'],
+ ['Tapa corregida · lecturas de 8, 13 y 11 µg/m³',['Errores absolutos','2, 1 y 3'],['Media del error','2 µg/m³'],'(2 + 1 + 3) / 3 = 2 µg/m³'],
+ 'El límite es 3 µg/m³. ¿Qué versión cumple en esta prueba ilustrativa? ¿Dónde registrarías los resultados?'],
+ ['¿Está llegando el dato?','Son las 11:10. La última lectura del punto B es de las 10:40.',
+ ['Primera versión del panel',['Punto A','18 µg/m³'],['Punto B','18 µg/m³'],'El programa mantiene en pantalla la última lectura.'],
+ ['Tras probar una interrupción de la señal',['A · actualizado','11:10'],['B · sin señal','10:40'],'El programa muestra la hora y avisa del corte.'],
+ '¿Qué pedirían cambiar los técnicos al ver la primera versión? Explica cómo organizarías esa revisión.'],
+ ['Se detiene la turbina 12','El equipo de mantenimiento debe localizar la avería.',
+ ['Aviso general',['Equipo','Sin identificar'],['Localización','22 min'],'El operario revisa la lista de quince máquinas.'],
+ ['Aviso con el código de la máquina',['Equipo','Turbina 12'],['Localización','3 min'],'La aplicación abre la ficha de la máquina parada.'],
+ '¿Qué comprobarías en la primera entrega del programa? ¿Qué tiempo ha disminuido realmente?'],
+ ['La cubierta a mediodía','El colegio necesita 12 kW en ese instante.',
+ ['Sin producción fotovoltaica',['Cubierta','0 kW'],['De la red','12 kW'],'La red cubre toda la demanda.'],
+ ['Con producción fotovoltaica y autoconsumo',['Cubierta','8 kW'],['De la red','4 kW'],'El colegio sigue necesitando potencia de la red.'],
+ '¿Qué cambia si esos 8 kW sustituyen generación fósil? ¿Puedes afirmar que el centro es autosuficiente todo el año?'],
+ ['Un envío, dos códigos','El paquete sale del almacén y llega a su destino.',
+ ['Antes del acuerdo entre equipos',['Expedición','P-047'],['Recepción','P-074'],'El envío aparece sin confirmar en el sistema.'],
+ ['Después de revisar juntos el proceso',['Expedición','P-047'],['Recepción','P-047'],'La entrega se vincula al identificador de salida.'],
+ '¿Cómo habrían podido descubrir la discrepancia antes de publicar el programa? Propón una técnica de equipo.'],
+ ['Prueba del primer nivel','Dos grupos de diez jugadores prueban los controles.',
+ ['Versión inicial',['Superan el nivel','3 de 10'],['Se atascan','7 de 10'],'Varios jugadores señalan que el salto responde tarde.'],
+ ['Versión con el control de salto revisado',['Superan el nivel','8 de 10'],['Se atascan','2 de 10'],'Hay una mejora en esta prueba. Conviene repetirla.'],
+ '¿Qué tarea priorizarías en la próxima entrega? ¿Qué coste de las pruebas incluirías en el presupuesto?']
+];
+function setLab(n){labMode=n;spot=-1;hotInfo();paint();xrDirty=true}
+function drawLab(){
+ hit=[];let [title,sub,a,b,ask]=labs[i],r=labMode===1?a:b;
+ rect(0,0,1080,634,'#e1eff0');rect(0,0,1080,91,navy);
+ text('ENSAYO DE AULA     /     DATOS SIMULADOS',32,46,25,aqua,true,'left',592);
+ text(title,34,136,40,navy,true,'left',1008);text(sub,35,184,30,slate,false,'left',1010);
+ rect(31,218,1018,238,'#ffffff',19);text(r[0],56,255,30,mint,true,'left',948);
+ [r[1],r[2]].forEach(([h,v],k)=>{let x=54+k*498;rect(x,286,475,105,k?'#e4f4ee':'#ebf2fa',10);text(h,x+19,312,24,slate);text(v,x+19,358,37,k?mint:navy,true,'left',435)});
+ text(r[3],56,422,28,navy,true,'left',954);
+ wrap(ask,34,493,1008,27,34,navy,true,2);
+ rect(34,561,1011,56,mint,11);mid(labMode===1?'Ver la segunda opción  →':'←  Volver a la primera opción',540,589,29,'white');
+}
+
+
+const $=id=>document.getElementById(id),put=(id,s)=>$(id).textContent=s,html=(id,s)=>$(id).innerHTML=s,click=(id,fn)=>$(id).onclick=fn,visible=(id,b)=>$(id).hidden=!b;
+const esc=s=>String(s??'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'),letter=k=>'abc'[k],pts=p=>String(p.pts).replace('.',',')+(p.pts===1?' punto':' puntos'),punto=x=>x.toFixed(2).replace('.',',');
+const buttons=(ar,id,sel)=>ar.map((a,k)=>'<button id="'+id+k+'" class="'+(sel===k?'on':'')+'" aria-pressed="'+(sel===k)+'">'+esc(a)+'</button>').join('');
+const fmt=c=>c.id+' · '+c.title,origin=c=>c.ref==='EX'?'Ampliación de aula':(Number(c.id)<5||c.id==='01B'?'Práctica propia a partir de ':'Adaptación de ')+refs[c.ref][0];
+let i=0,j=0,spot=-1,hasHint=false,compare=false,timed=false,yaw=.44,tilt=.55,model,hit=[],timer=0,stored={},savedOk=true;
+const keyStorage='PAUMadrid.Proyectos.26-27.v2';
+try{stored=JSON.parse(sessionStorage.getItem(keyStorage)||'{}')||{};sessionStorage.setItem(keyStorage,JSON.stringify(stored))}catch(e){savedOk=false}
+function save(){try{sessionStorage.setItem(keyStorage,JSON.stringify(stored))}catch(e){savedOk=false;statusText()}}
+function statusText(){put('persistence',(savedOk?'Borradores locales de esta pestaña. ':'Borradores solo en memoria. ')+'Antes de cerrar, guarda «Mis respuestas» como PDF. Sin envío de datos.')}
+const card=()=>cases[i],part=()=>card().parts[j],key=(idx=i,mode=timed)=>(mode?'sim':'guia')+cases[idx].id;
+function work(idx=i,mode=timed){return stored[key(idx,mode)]||={text:[],review:[],first:[],duration:0,done:false}}
+function resetAngle(){yaw=({plant:.38,bench:.36,wind:.25,game:.31,factory:.33,solar:.45})[card().scene]??.41;tilt=({bench:.45,wind:.38,game:.36})[card().scene]??.55;roomRot=yaw}
+function notice(s=''){put('msg',s);visible('msg',!!s);if(s)window.scrollTo(0,0)}
+const scene=$('scene');
+function paint(){
+ g=scene.getContext('2d');
+ put('experiment',labMode?'Volver a 3D':'Ver ensayo');visible('center',!labMode);
+ if(labMode){document.body.classList.add('inLab');drawLab();let lab=labs[i],r=lab[1+labMode];scene.setAttribute('aria-label',[lab[0],lab[1],...r.flat(),lab[4],'Pulsa Intro para alternar las opciones.'].join('. '));return}
+ document.body.classList.remove('inLab');const m=modelImage(model,yaw,tilt);
+ let b=g.createLinearGradient(0,0,0,634);b.addColorStop(0,'#e1f1f3');b.addColorStop(1,'#c8dfe3');rect(0,0,1080,634,b);
+ for(let y=21;y<634;y+=35)for(let x=14;x<1080;x+=35)dot(x,y,1.3,'#accfd1');
+ g.save();g.shadowBlur=22;g.shadowColor='#12485a2c';g.shadowOffsetY=18;g.drawImage(m.raster,17,-12,1046,658);g.restore();
+ hit=[];
+ for(let [k,t] of m.tags.entries()){
+  let x=17+t.xy[0]*1046/1320,y=-12+t.xy[1]*658/830,
+  X=max(43,min(1037,x)),Y=max(43,y-68),active=spot===k;
+  if(Y<110&&X>604)Y=122;
+  for(let n=0;n<6&&hit.some(([a,b])=>hypot(a-X,b-Y)<76);n++){X=max(38,min(1042,X+((n%2)?-1:1)*(n+1)*82))}
+  hit.push([X,Y]);line(x,y,X,Y,'#ffffff',9);line(x,y,X,Y,navy,4);dot(x,y,9,'white');dot(x,y,5,navy);
+  dot(X,Y,active?37:33,'#ffffff');dot(X,Y,active?33:29,active?'#ffbf57':navy);mid('ABC'[k],X,Y,32,active?navy:'white')
+ }
+ rect(20,19,card().id==='06'?306:204,42,'#eaf6f8',10);text(card().id==='06'?'ESQUEMA · 3 DE 15':'MAQUETA 3D',34,41,23,slate);
+}
+function hotInfo(){
+ const c=card();html('spots',buttons(c.hot.map(([t],k)=>'ABC'[k]+' · '+t),'spot',spot));
+ c.hot.forEach((v,k)=>click('spot'+k,()=>choose(k)));
+ visible('spotNote',spot>=0);if(spot>=0)put('spotNote',c.hot[spot][1]);
+ scene.setAttribute('aria-label','Maqueta de '+c.title+'. Flechas para girar. Pulsa A, B o C para examinar cada elemento.')
+}
+function choose(k,force=false){labMode=0;spot=!force&&spot===k?-1:k;hotInfo();paint();xrDirty=true}
+let drag=null,queued=false;
+function rotate(dx,dy){yaw+=dx;tilt=max(.15,min(.68,tilt+dy));roomRot=yaw;xrDirty=true;if(queued)return;queued=true;requestAnimationFrame(()=>{queued=false;paint()})}
+scene.onpointerdown=e=>{drag={x:e.clientX,y:e.clientY,d:0};scene.setPointerCapture(e.pointerId)};
+scene.onpointermove=e=>{if(!drag||labMode)return;let x=e.clientX-drag.x,y=e.clientY-drag.y;drag.x=e.clientX;drag.y=e.clientY;drag.d+=hypot(x,y);if(drag.d>4)rotate(-x*.008,y*.004)};
+scene.onpointerup=e=>{if(labMode&&drag){drag=null;setLab(3-labMode);return}if(drag&&drag.d<=4){let a=scene.getBoundingClientRect(),k=hit.findIndex(([x,y])=>hypot(x-(e.clientX-a.left)*1080/a.width,y-(e.clientY-a.top)*634/a.height)<50);if(k>=0)choose(k)}drag=null};
+scene.onpointercancel=()=>drag=null;
+scene.onkeydown=e=>{if(labMode&&['Enter',' '].includes(e.key)){e.preventDefault();setLab(3-labMode);return}let k='abc'.indexOf(e.key.toLowerCase());if(k>=0)choose(k);if(/^Arrow/.test(e.key)){rotate(e.key==='ArrowRight'?.2:e.key==='ArrowLeft'?-.2:0,e.key==='ArrowDown'?.06:e.key==='ArrowUp'?-.06:0);e.preventDefault()}};
+function brief(c){
+ let s=esc(c.story);
+ if(i<=1)s=s.replace(i?'Ahora cada lectura debe aparecer en el panel municipal en menos de un minuto.':'Se admite recoger los datos al final del día.',m=>'<mark>'+m+'</mark>');return s
+}
+function countWords(){let n=$('draft').value.trim().split(/\s+/).filter(Boolean).length;put('word',n+(n===1?' palabra':' palabras'))}
+function redraw(){
+ const c=card(),p=part();xrDirty=true;notice();statusText();$('caseSelect').value=String(i);
+ visible('variant',i<2&&!timed);put('variant',i===0?'Cambiar a menos de 1 minuto':'Volver a la recogida diaria');
+ visible('practiceBody',!timed);visible('exam',timed);$('practice').className=timed?'':'on';$('timed').className=timed?'on':'';put('timed',timed&&work().done?'Simulacro · Revisión':'Simulacro sin pistas');
+ for(let n of ['guide','vr'])$(n).disabled=timed&&!work().done;
+ if(timed){drawExam();return}
+ put('source',origin(c));put('caseName',fmt(c));html('brief',brief(c));hotInfo();paint();
+ put('partLabel','Bloque 1   /   '+letter(j)+')   ·   '+c.theme);put('value',pts(p)+' de 2');
+ html('tabs',buttons(c.parts.map((a,k)=>letter(k)+') '+a.name),'tab',j));c.parts.forEach((q,k)=>click('tab'+k,()=>go(i,k)));
+ put('ask',p.ask);$('draft').value=work().text[j]||'';countWords();
+ visible('hintBox',hasHint);put('hintBox',p.hint);put('hint',hasHint?'Cerrar pista':'Pista');
+ visible('variantBox',i<2);if(i<2){
+ let old=work(1-i).text[j];
+ html('variantBox','<strong>Prueba de cambio</strong><p>'+(i?'¿Qué parte de tu respuesta anterior sigue siendo válida con el nuevo plazo?':'Redacta primero. Después cambia el plazo y comprueba qué decisión debes revisar.')+'</p>'+(old?'<details class="sp"><summary>Mi texto del caso '+cases[1-i].id+'</summary><div class="response">'+esc(old)+'</div></details>':''))
+ }
+ put('tip',c.id==='05'?'Vuelve a leer el sujeto de cada apartado. ¿La pregunta se refiere a la planta, a la aplicación o al entorno?':'Lee el verbo y cuenta las ideas que te piden. ¿Qué frase de tu respuesta tendría que cambiar si cambiara el encargo?');
+ put('nextPart',j<c.parts.length-1?'Siguiente apartado →':i===0?'Probar el cambio →':'Siguiente caso →');put('forward',$('nextPart').textContent);
+ visible('contrast',compare);if(compare)drawReview();
+}
+function go(idx,k=0,mode=timed,scroll=true){
+ pauseClock();let prev=i;i=(idx+cases.length)%cases.length;j=min(k,card().parts.length-1);timed=mode;hasHint=compare=false;spot=-1;vMode=0;labMode=0;
+ if(prev!==i||!model){model=mesh(card());resetAngle()}redraw();if(scroll&&!activeVR)window.scrollTo(0,0)
+}
+function step(n){let r=j+n;if(r<0)go(i-1,cases[(i+cases.length-1)%cases.length].parts.length-1);else if(r>=card().parts.length)go(i+1);else go(i,r)}
+function explain(p,prefix,plain=false){
+ return '<div class="box weak"><h4>¿Qué le falta a esta respuesta?</h4><p>«'+esc(p.poor)+'»</p></div><h3>Una respuesta posible</h3><div class="legend sp"><span class="c0">Idea o decisión</span><span class="c1">Aplicación al caso</span><span class="c2">Razón o efecto</span></div><div class="answer'+(plain?' plain':'')+'" id="'+prefix+'answer">'+p.answer.map(row=>'<p>'+row.map((v,k)=>'<span class="c'+k+'">'+esc(v)+'</span>').join(' ')+'</p>').join('')+'</div><button id="'+prefix+'plain" class="mini sp noprint">Leer sin color</button><div class="panel">'+esc(p.other)+'</div>'
+}
+function colorControl(pref){let color=true;click(pref+'plain',()=>{color=!color;$(pref+'answer').className='answer'+(color?'':' plain');put(pref+'plain',color?'Leer sin color':'Marcar las partes')})}
+const labels=['Identificación','Justificación','Aplicación al caso'],values=['Aún no','Parcial','Sí'],weights=[.4,.4,.2],scored=()=>['07','08'].includes(card().id);
+function marks(k){return work().review[k]||=[-1,-1,-1]}
+function criterion(p,k){
+ return p.rubric.map((r,n)=>'<div class="criterion"><label for="r'+k+'x'+n+'"><strong>'+labels[n]+(scored()?' · '+String(weights[n]).replace('.',','):'')+'</strong>'+esc(r)+'</label><select id="r'+k+'x'+n+'"><option value="-1">Valorar…</option>'+values.map((v,z)=>'<option value="'+z+'">'+v+'</option>').join('')+'</select></div>').join('')
+}
+function summary(k){
+ const a=marks(k),p=card().parts[k];
+ if(a.includes(-1))return 'Por valorar · '+a.filter(x=>x<0).length+' de 3 criterios.';
+ return scored()?'Autoevaluación orientativa · '+punto(a.reduce((s,n,z)=>s+n*.5*weights[z],0))+' / '+String(p.pts):'Revisión propia · '+a.filter(x=>x===2).length+' de 3 criterios completos.'
+}
+function scale(){return 'Tú valoras tu redacción. '+(scored()?'Pesos de la orientación de 2026 para este ejercicio. Dar la mitad por «Parcial» es una convención de clase.':'La lista sirve para revisar. No asigna una calificación oficial ni supone un reparto fijo de puntos.')}
+function bindQuality(k,id){
+ const update=()=>{put(id,summary(k));if(timed)overall()};
+ for(let n=0;n<3;n++){let s=$('r'+k+'x'+n);s.value=String(marks(k)[n]);s.onchange=()=>{marks(k)[n]=Number(s.value);save();update()}}
+ update()
+}
+function drawReview(){
+ put('contrastLabel',card().id+'   /   '+letter(j)+')   ·   '+part().name);
+ html('explain',explain(part(),'g'));colorControl('g');put('copy',work().text[j]||'Si has contestado oralmente, contrasta tu argumento con el ejemplo.');
+ html('criteria',criterion(part(),j));put('scaleNote',scale());bindQuality(j,'score')
+}
+function reveal(){
+ compare=true;let w=work();if(w.text[j]?.trim()&&!w.first[j])w.first[j]=w.text[j];save();drawReview();visible('contrast',true);$('contrast').focus();$('contrast').scrollIntoView({block:'start'})
+}
+function edit(){visible('contrast',false);compare=false;$('draft').focus();$('draft').scrollIntoView({block:'center'})}
+
+
+let clockStart=0;
+function elapsed(){return work().duration+(clockStart?Date.now()-clockStart:0)}
+function minutes(ms){let n=Math.floor(ms/1000);return String(Math.floor(n/60)).padStart(2,'0')+':'+String(n%60).padStart(2,'0')}
+function pauseClock(){if(!clockStart)return;work().duration=elapsed();clockStart=0;clearInterval(timer);save()}
+function tick(){put('clock',minutes(elapsed()))}
+function overall(){
+ let done=card().parts.every((p,k)=>!marks(k).includes(-1));
+ put('overall',done&&scored()?'Mi estimación · '+punto(work().review.reduce((s,row)=>s+row.reduce((t,v,n)=>t+.5*v*weights[n],0),0))+' / 2':done?'Has revisado todos los apartados.':'Valora tu texto en cada apartado.')
+}
+function examText(p,k){return '<p class="statement sp"><strong>'+letter(k)+')</strong> '+esc(p.ask)+' <strong>('+pts(p)+')</strong></p>'}
+function drawExam(){
+ pauseClock();
+ const c=card(),w=work(),closed=w.done;
+ const header='<section class="sheet"><div class="split"><div class="tag">Simulacro '+c.id+' · Bloque 1 · 2 puntos</div><strong id="clock">'+minutes(w.duration)+'</strong></div><h2 class="sp">'+(closed?'Revisión del simulacro':'Proyectos y tecnología sostenible')+'</h2><p class="statement">'+esc(c.story)+'</p>';
+ if(!closed){
+ html('exam',header+c.parts.map((p,k)=>examText(p,k)+'<textarea class="sp" id="open'+k+'" aria-label="Respuesta al apartado '+letter(k)+'" rows="'+(p.pts===1?'6':'4')+'"></textarea>').join('')+'<hr><div class="split"><small>Tiempo transcurrido. Al cambiar de caso se pausa el reloj.</small><button class="primary" id="finish">Entregar y revisar</button></div><p class="small sp">El simulacro conserva su propio borrador. Al entregar se bloquea el texto de este intento.</p></section>');
+ c.parts.forEach((p,k)=>{let el=$('open'+k);el.value=w.text[k]||'';el.oninput=()=>{w.text[k]=el.value;save()}});
+ clockStart=Date.now();timer=setInterval(tick,1000);
+ click('finish',()=>{if(c.parts.some((p,k)=>!w.text[k]?.trim())&&!window.confirm('Quedan apartados en blanco. ¿Entregar de todos modos?'))return;pauseClock();w.done=true;save();redraw();window.scrollTo(0,0)});return
+ }
+ html('exam',header+'<p class="small sp">'+esc(origin(c))+'. '+esc(scale())+'</p></section>'+c.parts.map((p,k)=>'<section class="sheet sp">'+examText(p,k)+'<h3 class="sp">Mi respuesta</h3><div class="response">'+esc(w.text[k]||'En blanco')+'</div>'+explain(p,'e'+k)+'<h3 class="sp2">Revisar el apartado '+letter(k)+')</h3><div class="criteria">'+criterion(p,k)+'</div><p class="sp"><b id="score'+k+'"></b></p></section>').join('')+'<section class="sheet sp"><h3 id="overall"></h3><div class="split sp"><button id="reviewSheet">Guardar mis respuestas</button><button class="primary" id="again">Repetir simulacro</button></div></section>');
+ c.parts.forEach((p,k)=>{colorControl('e'+k);bindQuality(k,'score'+k)});click('again',clearWork);click('reviewSheet',()=>paper())
+}
+function clearWork(){
+ if(!window.confirm('¿Borrar solo el intento de '+(timed?'simulacro':'práctica')+' del caso '+card().id+' y empezar de nuevo?'))return;
+ pauseClock();delete stored[key()];save();go(i,0)
+}
+let oldfocus;
+function dialog(body,actions=[]){
+ if($('modal').hidden)oldfocus=document.activeElement;
+ document.querySelector?.('main')?.setAttribute('inert','');document.querySelector?.('header')?.setAttribute('inert','');
+ html('content',body);html('exbtn',actions.map((a,k)=>'<button id="act'+k+'">'+esc(a[0])+'</button>').join('')+'<button id="print">Imprimir / PDF</button>');
+ actions.forEach(([a,fn],k)=>click('act'+k,fn));click('print',()=>window.print());visible('modal',true);$('modal').scrollTop=0;document.body.style.overflow='hidden';$('close').focus()
+}
+function closeDialog(){document.querySelector?.('main')?.removeAttribute('inert');document.querySelector?.('header')?.removeAttribute('inert');visible('modal',false);document.body.style.overflow='';oldfocus?.focus?.()}
+function sheet(idx,mode,blank=false){
+ const c=cases[idx],w=work(idx,mode);
+ return '<section><div class="tag">Tecnología e Ingeniería II · Madrid · Bloque 1 · 2 puntos</div><h2>'+esc(fmt(c))+'</h2><p class="small">Material de aula · '+(blank?'Hoja de práctica':mode?(w.done?'Simulacro entregado':'Borrador de simulacro')+' · '+minutes(idx===i&&timed?elapsed():w.duration):'Práctica guiada')+'</p><p class="statement sp">'+esc(c.story)+'</p>'+c.parts.map((p,k)=>examText(p,k)+(blank?'<div class="linefill"></div>'.repeat(p.pts===1?7:4):(!mode&&w.first[k]&&w.first[k]!==w.text[k]?'<h4>Primera versión</h4><div class="response">'+esc(w.first[k])+'</div><h4>Revisión</h4>':'')+'<div class="response">'+esc(w.text[k]||'En blanco')+'</div>'+(w.review[k]?.some(v=>v>=0)?'<p class="small">Mi valoración · '+w.review[k].map((v,n)=>labels[n]+' — '+(values[v]||'Pendiente')).join('  ·  ')+'</p>':''))).join('')+'</section>'
+}
+function paper(all=false,blank=false){
+ const list=all?cases.map((c,z)=>z).filter(z=>z===i||stored[key(z)]?.text?.some(t=>t?.trim())):[i];
+ dialog(list.map(z=>sheet(z,timed,blank)).join(''),[['Este caso',()=>paper()],['Todos mis casos de este modo',()=>paper(true)],['Ficha en blanco',()=>paper(false,true)]])
+}
+const sourceLink=key=>{let [a,b,url]=refs[key];return (url?'<a target="_blank" rel="noopener noreferrer" href="'+esc(url)+'">'+esc(a)+'</a>':'<b>'+esc(a)+'</b>')+' · '+esc(b)};
+function sourcePage(){
+ let c=card();dialog('<section><div class="tag">Origen y alcance</div><h2>'+esc(fmt(c))+'</h2><p>'+esc(origin(c))+'. Los enunciados, las maquetas, los ejemplos y las listas de revisión se han escrito para trabajar en clase.</p><div class="panel">'+sourceLink(c.ref)+'</div><h3>Cómo se valora</h3><p>'+sourceLink('ACT')+'</p><p>El modelo publicado para el curso 2026-2027 propone una cuestión obligatoria de 2 puntos en el bloque 1. Los casos de práctica respetan ese total. El desglose depende del ejercicio.</p></section>',[['Ver la guía',guide]])
+}
+function guide(){
+ let methods=[
+ ['Analice dos partidas','Nombrar dos costes diferentes, concretar qué se paga y cómo contribuye al encargo.','Tres nodos y un registrador en el parque. Horas para sincronizarlos y comprobar la descarga.'],
+ ['Justifique un documento','Identificar qué información aporta. Distinguir el recuento de la valoración económica.','Las mediciones recogen seis cajas nuevas. En el presupuesto se multiplican por el precio unitario.'],
+ ['Razone una metodología','Elegirla y mostrar cómo funcionaría. Explicar el beneficio de una entrega, revisión o secuencia.','Los profesores prueban la gráfica semanal. Si hay retrasos, se corrige primero el envío desde el parque.'],
+ ['Técnicas de equipo','Precisar quién coopera, qué acuerda y qué error evita.','Los dos grupos acuerdan un identificador y simulan juntos un reenvío.'],
+ ['Mejore la sostenibilidad','Relacionar cada actuación con un efecto diferente y localizable.','Reutilizar postes evita obra. Agrupar las visitas reduce combustible.']
+ ];
+ dialog('<section><div class="tag">2.º de Bachillerato · guía de aula</div><h2>¿Seguiría valiendo si cambiase el encargo?</h2><p>Proyecta el caso 01. Antes de abrir las pistas, pide que rodeen el verbo, subrayen el objeto y anoten cuántas ideas exige. Pídeles que respondan en voz alta y después por escrito.</p><div class="panel"><b>En unos 25 minutos</b><ol><li><b>6 min · 01 y 01B.</b> El parque sigue sin wifi. Ahora hay menos de un minuto para enviar cada dato. Pedid a dos alumnos que lean sus partidas. ¿Qué coste de compra cambia? ¿Qué gasto periódico aparece? ¿Qué parte del método se mantiene?</li><li><b>7 min · 05.</b> Separad en la pizarra la planta, la aplicación y el entorno. En cada apartado, haced que señalen sobre la maqueta el objeto de su decisión.</li><li><b>9 min · 07, 08 o 09.</b> Elegid un sector nuevo y abrid el simulacro sin pistas. El tiempo es una propuesta de clase.</li><li><b>3 min · Revisión.</b> Cada pareja debe señalar una decisión, el dato que la motiva y el efecto. Reescribid la frase que pueda servir para cualquier empresa.</li></ol></div><h3>Acceso directo a los casos</h3><div class="row linkset noprint">'+buttons(cases.map(fmt),'jump',i)+'</div><p>01 a 03 trasladan preguntas a la red de sensores. 04 amplía viabilidad y validación. 05 a 09 adaptan convocatorias y modelos a otros contextos. Las maquetas son esquemáticas.</p><h3>Cómo utilizar la RV</h3><p>En pantalla, arrastra la maqueta o usa las flechas y pulsa A, B o C. Con «Ver ensayo» se abren dos situaciones con datos simulados. Pulsa la imagen para comparar las opciones. En un visor WebXR abre el HTML mediante HTTPS y elige «Entrar en RV». Apunta el mando a los botones y aprieta el gatillo. La defensa oral se hace en el visor. La escritura, el simulacro y la impresión se hacen en pantalla.</p><p>Las respuestas permanecen en la pestaña mientras esté abierta. Para conservarlas, utiliza «Mis respuestas» y guarda un PDF.</p></section>'+
+ '<section><div class="tag">Pautas para corregir</div><h2>Qué buscar en la redacción</h2><table><thead><tr><th>Si el verbo pide…</th><th>Qué debe aparecer</th><th>Aplicación a la red</th></tr></thead><tbody>'+methods.map(row=>'<tr>'+row.map(cell=>'<td>'+cell+'</td>').join('')+'</tr>').join('')+'</tbody></table><h3>Un método no se justifica solo por su nombre</h3><p>Un enfoque secuencial tiene sentido si las condiciones están cerradas y cada trabajo requiere la aprobación del anterior. Para revisar una interfaz con el profesorado, encajan entregas cortas. Para resolver incidencias continuas se puede usar un tablero Kanban, priorizando tareas y limitando el trabajo simultáneo.</p><div class="box info">Las orientaciones de los repertorios R1 y R3 de 2026 distinguen en cada apartado de 1 punto la identificación (0,4), el razonamiento (0,4) y la contextualización (0,2). Aquí solo se aplican esos pesos a 07 y 08. La valoración parcial es una ayuda didáctica. En los demás casos se revisan criterios sin convertirlos en una nota.</div><h3>Alternativas razonadas</h3><p>La comisión valora los conceptos aplicables y su uso en el contexto. Una solución distinta puede estar bien defendida. No establece una longitud fija. Conviene responder brevemente y evitar copiar información sin explicar su efecto.</p></section>'+
+ '<section><div class="tag">Fuentes de la práctica</div><h2>Madrid · Tecnología e Ingeniería II</h2><p>Adaptaciones didácticas con respuestas propias. Los enlaces abren los documentos oficiales y requieren conexión. Los supuestos no anticipan las preguntas de una convocatoria.</p>'+['ACT','M27','R3','R1','E25','O25','M25'].map((k,n)=>'<h3>'+['Criterios del bloque 1','01, 01B y 09','07','02 y 08','05','06','03'][n]+'</h3><p>'+sourceLink(k)+'</p>').join('')+'</section>');
+ cases.forEach((c,z)=>click('jump'+z,()=>{closeDialog();go(z,0,false)}))
+}
+function start(){
+ html('caseSelect',cases.map((c,k)=>'<option value="'+k+'">'+esc(fmt(c))+'</option>').join(''));$('caseSelect').onchange=()=>go(Number($('caseSelect').value));
+ click('prev',()=>go(i-1));click('next',()=>go(i+1));click('variant',()=>go(1-i,j));
+ click('practice',()=>{if(timed)go(i,j,false)});click('timed',()=>{if(!timed)go(i,0,true)});
+ click('prior',()=>step(-1));click('nextPart',()=>step(1));click('forward',()=>step(1));
+ click('hint',()=>{hasHint=!hasHint;choose(hasHint?part().hot:-1,true);visible('hintBox',hasHint);put('hint',hasHint?'Cerrar pista':'Pista')});
+ $('draft').oninput=()=>{let w=work();w.text[j]=$('draft').value;w.review[j]=[-1,-1,-1];save();countWords();if(compare)drawReview()};
+ click('experiment',()=>{setLab(labMode?0:1);scene.focus()});click('compare',reveal);click('return',edit);click('rewrite',edit);click('reset',clearWork);click('center',()=>{resetAngle();paint()});
+ click('guide',guide);click('reference',sourcePage);click('paper',()=>paper());click('close',closeDialog);
+ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('modal').hidden)closeDialog()});
+ click('project',async()=>{let b=document.body.classList,w=!b.contains('wide');if(w)b.add('wide');else b.remove('wide');put('project',w?'Salir de proyección':'Proyectar');try{if(w)await document.documentElement.requestFullscreen();else if(document.fullscreenElement)await document.exitFullscreen()}catch{}});
+ document.addEventListener('fullscreenchange',()=>{if(!document.fullscreenElement){document.body.classList.remove('wide');put('project','Proyectar')}});
+ let autoPaper=false;window.addEventListener('beforeprint',()=>{if($('modal').hidden){autoPaper=true;paper()}});window.addEventListener('afterprint',()=>{if(autoPaper){autoPaper=false;closeDialog()}});
+ window.addEventListener('pagehide',()=>{pauseClock();save()});window.addEventListener('pageshow',e=>{if(e.persisted&&timed)drawExam()});
+ click('vr',()=>{if(timed)go(i,0,false);startXR()});go(0)
+}
+
+
+let activeVR=null,roomRot=0,xrDirty=true,vMode=0,vrButtons=[],screenVR=null;
+function boardDraw(){
+ if(!screenVR){screenVR=document.createElement('canvas');screenVR.width=1600;screenVR.height=880}
+ g=screenVR.getContext('2d');vrButtons=[];let c=card(),p=part();
+ function area(x,y,w,h,fn){vrButtons.push({x,y,w,h,fn})}
+ function btn(x,y,w,h,title,fn,kind=0){
+  rect(x,y,w,h,[navy,mint,'#f8cb72','#d2ede6','#34586c'][kind],12);
+  mid(title,x+w/2,y+h/2,26,kind===2||kind===3?navy:'white',w-26);area(x,y,w,h,fn)
+ }
+ function fit(t,x,y,w,h,sz,col,b=false){
+  let a=[],l='',ls;
+  for(;sz>=17;sz--){
+   a=[];l='';font(sz,b);
+   for(let q of t){for(let word of q.split(' ')){let s=(l+' '+word).trim();if(l&&g.measureText(s).width>w){a.push(l);l=word}else l=s}if(l)a.push(l);l='';a.push('')}
+   a.pop();ls=sz*1.24;if(a.reduce((s,n)=>s+(n?ls:ls*.42),0)<=h)break
+  }
+  for(let z of a){if(z)text(z,x,y+ls/2,sz,col,b,'left',w);y+=z?ls:ls*.42}
+ }
+ rect(0,0,1600,880,'#eaf3f3');rect(0,0,1600,97,dark);text('PAU MADRID    /    BLOQUE 1',31,27,21,aqua);text(fmt(c),31,65,35,'white',true,'left',680);
+ btn(731,16,178,65,'‹  Anterior',()=>go(i-1),4);btn(919,16,166,65,'Otro caso  ›',()=>go(i+1),4);
+ c.parts.forEach((v,k)=>btn(1110+90*k,16,78,65,letter(k)+')',()=>go(i,k),j===k?2:4));
+ btn(1405,16,165,65,'Salir de RV',()=>activeVR?.end(),4);
+ g.drawImage(scene,24,115,717,421);btn(565,122,166,48,labMode?'Volver a 3D':'Ver ensayo',()=>setLab(labMode?0:1),1);
+ if(labMode)area(24,181,717,355,()=>setLab(3-labMode));hit.forEach(([x,y],k)=>area(24+x*717/1080-27,115+y*421/634-27,54,54,()=>choose(k)));
+ c.hot.forEach(([t,m],k)=>btn(24+242*k,545,232,67,'ABC'[k]+' · '+t,()=>choose(k),spot===k?2:0));
+ rect(24,623,717,133,'#d7ece6',10);fit([labMode?'Pulsa en el ensayo para cambiar de opción. ¿Qué dato de la prueba apoya tu decisión?':spot<0?'Selecciona A, B o C. Defiende tu respuesta en voz alta antes de consultar el ejemplo.':c.hot[spot][1]],44,641,677,103,27,green,true);
+ rect(761,115,814,641,'#ffffff',12);
+ text('APARTADO '+letter(j).toUpperCase()+'     /     '+pts(p).toUpperCase()+'     /     '+p.name.toUpperCase(),792,151,23,mint,true,'left',747);
+ fit([p.ask],792,177,748,130,30,navy,true);line(792,317,1545,317);
+ let body=[[c.story],[p.hint],['«'+p.poor+'»','¿Qué dato cambiaría esta respuesta? ¿Has explicado para qué sirve la decisión?'],p.answer.map(r=>r.join(' ')),[p.other,...p.rubric.map(t=>'• '+t)]][vMode];
+ text(['EL ENCARGO','PISTA','RESPUESTA INSUFICIENTE','UNA RESPUESTA POSIBLE','PARA REVISAR TU ARGUMENTO'][vMode],792,348,22,vMode===2?red:mint);
+ fit(body,792,375,747,357,28,vMode===2?red:navy);
+ function view(n){vMode=n;if(n===1)choose(p.hot,true);xrDirty=true}
+ function turn(a){labMode=0;roomRot+=a;yaw=roomRot;paint();xrDirty=true}
+ btn(24,777,92,76,'↶',()=>turn(-.47));btn(123,777,92,76,'↷',()=>turn(.47));
+ if(i<2)btn(225,777,222,76,i?'Plazo diario':'Menos de 1 min',()=>go(1-i,j),3);else btn(225,777,222,76,'Centrar 3D',()=>{labMode=0;resetAngle();paint();xrDirty=true},3);
+ let x=463;['Enunciado','Pista','Error','Ejemplo','Revisión'].forEach((t,k)=>{let w=[183,124,126,166,166][k];btn(x,777,w,76,t,()=>view(k),vMode===k?2:0);x+=w+9});
+ btn(x+1,777,1574-x,76,'Continuar  ›',()=>step(1),1);return screenVR
+}
+
+function buildScene(o){
+ let data=[];
+ function square(a,b,c,d,col,tex=false){for(let [p,u,v] of [[a,0,0],[b,1,0],[c,1,1],[a,0,0],[c,1,1],[d,0,1]])data.push(...p,...col,tex?u:-1,v)}
+ function solid(x,y,z,w,h,d,c,rot=0){
+ let p=seq(8).map(i=>{let u=((i&1)-.5)*w,v=(((i>>1)&1)-.5)*h;return [x+u*cos(rot)-v*sin(rot),y+v*cos(rot)+u*sin(rot),z+((i>>2)-.5)*d]}),co=rgb(c);
+ for(let [ids,m] of [[[2,3,7,6],1],[[4,5,7,6],.94],[[1,3,7,5],.66],[[0,2,6,4],.73],[[0,1,5,4],.47],[[0,2,3,1],.54]])square(...ids.map(i=>p[i]),co.map(t=>t*m))
+ }
+ solid(0,-1.61,0,12,.04,12,'#122b3b');solid(0,0,-4.25,12,6,.06,'#193748');solid(0,0,4.7,12,6,.06,'#193748');
+ for(let sign of [-1,1]){solid(sign*4.8,0,0,.1,6,9.5,'#183744');solid(sign*2.36,.32,-3.85,.06,3.8,.05,'#56bdaa');solid(sign*2.48,-.3,-1.48,.06,2.1,.06,'#4e8290');solid(sign*1.35,2.35,-1.5,.18,.04,5,'#a8dade')}
+ for(let a=-4;a<=4;a++){solid(a,-1.58,0,.012,.008,10,'#295361');solid(0,-1.58,a,10,.008,.012,'#295361')}
+
+
+ let {faces,bench}=mesh(o),sc=bench ? .225 : o.scene==="wind"||o.scene==="game"?.136:.177,plane=-1.05;
+ solid(0,plane-.062,-2.02,2.38,.125,1.58,'#47777c');
+ for(let s of [-1,1])solid(.99*s,-1.37,-2.02,.105,.55,1.22,'#345367');
+ for(let [v,col] of faces){
+  let p=v.map(([x,y,z])=>[sc*(x*cos(roomRot)-z*sin(roomRot)),sc*y+plane+(bench?0:.092),sc*(x*sin(roomRot)+z*cos(roomRot))-2.02]);
+  if(p.length===4)square(...p,col);
+  else for(let j=1;j+1<p.length;j++)for(let pt of [p[0],p[j],p[j+1]])data.push(...pt,...col,-1,0)
+ }
+ solid(0,.52,-2.99,3.27,1.83,.08,'#427384');square([-1.6,1.4,-2.94],[1.6,1.4,-2.94],[1.6,-.36,-2.94],[-1.6,-.36,-2.94],[1,1,1],true);return new Float32Array(data)
+}
+
+function hitPose(m){if(!m||m[10]<.025)return null;let f=(m[14]+2.94)/m[10];if(f<=0)return null;let x=m[12]-m[8]*f,y=m[13]-m[9]*f;
+ let u=(x+1.6)*500,v=(1.4-y)*500;if(u<0||u>1600||v<0||v>880)return null;
+ return {x,y,btn:vrButtons.find(b=>u>=b.x&&u<=b.x+b.w&&v>=b.y&&v<=b.y+b.h)}}
+async function startXR(){
+ if(activeVR)return;
+ if(!window.isSecureContext||!navigator.xr||!window.XRWebGLLayer){notice('Para usar gafas, abre el HTML publicado por HTTPS desde un visor compatible con WebXR. Puedes realizar todo el recorrido con la vista 3D y los controles de esta pantalla.');return}
+ let session;
+ try{
+ session=await navigator.xr.requestSession('immersive-vr');activeVR=session;
+
+ vMode=0;roomRot=yaw;
+ session.addEventListener('end',()=>{activeVR=null;xrDirty=true;roomRot=0;vMode=0;redraw()});
+ const screen=document.createElement('canvas'),gl=screen.getContext('webgl',{xrCompatible:true,antialias:true,alpha:false});if(!gl)throw Error('WebGL no disponible');
+ await gl.makeXRCompatible();
+ const layer=new XRWebGLLayer(session,gl);session.updateRenderState({baseLayer:layer,depthNear:.05,depthFar:24});let space=await session.requestReferenceSpace('local');
+ const prog=gl.createProgram();
+ function shader(k,s){let a=gl.createShader(k);gl.shaderSource(a,s);gl.compileShader(a);if(!gl.getShaderParameter(a,gl.COMPILE_STATUS))throw Error(gl.getShaderInfoLog(a));gl.attachShader(prog,a)}
+ shader(gl.VERTEX_SHADER,'attribute vec3 aPos;attribute vec3 aColor;attribute vec2 aUV;uniform mat4 proj;uniform mat4 view;varying mediump vec3 vColor;varying mediump vec2 vUV;void main(){vColor=aColor;vUV=aUV;gl_Position=proj*view*vec4(aPos,1.0);}');
+ shader(gl.FRAGMENT_SHADER,'precision mediump float;varying mediump vec3 vColor;varying mediump vec2 vUV;uniform sampler2D panel;void main(){gl_FragColor=vUV.x < -0.5 ? vec4(vColor,1.0) : texture2D(panel,vUV);}');gl.linkProgram(prog);if(!gl.getProgramParameter(prog,gl.LINK_STATUS))throw Error(gl.getProgramInfoLog(prog));gl.useProgram(prog);
+ const P=gl.getUniformLocation(prog,'proj'),V=gl.getUniformLocation(prog,'view'),buf=gl.createBuffer(),dotBuf=gl.createBuffer(),attrs=[['aPos',3,0],['aColor',3,12],['aUV',2,24]].map(([n,s,o])=>[gl.getAttribLocation(prog,n),s,o]);
+ function attach(b){gl.bindBuffer(gl.ARRAY_BUFFER,b);for(let [a,n,o] of attrs){gl.enableVertexAttribArray(a);gl.vertexAttribPointer(a,n,gl.FLOAT,false,32,o)}}
+ let tex=gl.createTexture();gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,tex);for(let p of [gl.TEXTURE_WRAP_S,gl.TEXTURE_WRAP_T])gl.texParameteri(gl.TEXTURE_2D,p,gl.CLAMP_TO_EDGE);for(let p of [gl.TEXTURE_MIN_FILTER,gl.TEXTURE_MAG_FILTER])gl.texParameteri(gl.TEXTURE_2D,p,gl.LINEAR);gl.uniform1i(gl.getUniformLocation(prog,'panel'),0);
+ gl.enable(gl.DEPTH_TEST);gl.disable(gl.CULL_FACE);gl.clearColor(.035,.1,.14,1);
+ xrDirty=true;let count=0;
+ function cast(frame,src){let pose=frame.getPose(src.targetRaySpace,space);return pose&&hitPose(pose.transform.matrix)}
+ session.addEventListener('select',e=>{let m=cast(e.frame,e.inputSource);if(m&&m.btn){
+  m.btn.fn()
+ }});
+ function frame(time,fr){
+ if(activeVR!==session)return;session.requestAnimationFrame(frame);let pose=fr.getViewerPose(space);if(!pose)return;
+  if(xrDirty){
+  let array=buildScene(card());attach(buf);gl.bufferData(gl.ARRAY_BUFFER,array,gl.DYNAMIC_DRAW);count=array.length/8
+ }
+ if(xrDirty){gl.bindTexture(gl.TEXTURE_2D,tex);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,boardDraw());xrDirty=false}
+ let dots=[];for(let source of session.inputSources){let h=cast(fr,source);if(!h)continue;let r=h.btn ? .020 : .013;for(let [x,y] of [[-1,-1],[1,-1],[1,1],[-1,-1],[1,1],[-1,1]])dots.push(h.x+x*r,h.y+y*r,-2.928,1,.62,.20,-1,0)}
+ if(dots.length){attach(dotBuf);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(dots),gl.DYNAMIC_DRAW)}
+ gl.bindFramebuffer(gl.FRAMEBUFFER,layer.framebuffer);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
+ for(let v of pose.views){let vp=layer.getViewport(v);gl.viewport(vp.x,vp.y,vp.width,vp.height);gl.uniformMatrix4fv(P,false,v.projectionMatrix);gl.uniformMatrix4fv(V,false,v.transform.inverse.matrix);attach(buf);gl.drawArrays(gl.TRIANGLES,0,count);if(dots.length){attach(dotBuf);gl.drawArrays(gl.TRIANGLES,0,dots.length/8)}}
+ }
+ session.requestAnimationFrame(frame)
+ }catch(err){if(session)try{await session.end()}catch{}activeVR=null;notice('No se pudo iniciar la sesión inmersiva. Comprueba los permisos, el visor y la conexión HTTPS. La versión de pantalla sigue disponible. '+err.message)}
+}
+
+
+start();
+})();/*end*/
+</script>
+</body></html>
